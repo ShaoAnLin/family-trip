@@ -67,13 +67,18 @@
     .filters button[aria-pressed="true"] { background:var(--green); color:#fff; border-color:var(--green); }
     .legend { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-top:.6rem; font-size:.9rem; color:var(--muted); }
     .legend span::before { content:""; display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.35rem; vertical-align:-.05rem; background:var(--c); }
-    .pin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); display:grid; place-items:center; }
-    .pin b { transform:rotate(45deg); color:#fff; font:700 13px/1 system-ui,sans-serif; }
+    .pin { width:34px; height:34px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); display:grid; place-items:center; }
+    .pin b { transform:rotate(45deg); color:#fff; font:700 11px/1 system-ui,sans-serif; white-space:nowrap; }
     .dim { opacity:.25; }
-    .place-list { columns:2; column-gap:1.5rem; padding-left:1.4rem; margin-top:1rem; }
-    .place-list li { break-inside:avoid; }
-    .place-list button { all:unset; cursor:pointer; color:var(--green); text-decoration:underline; text-underline-offset:.2em; }
-    .place-list button:focus-visible { outline:3px solid #a56516; }
+    .place-groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.2rem 1.5rem; margin-top:1rem; }
+    .pg h4 { margin:.9rem 0 .3rem; color:var(--green); font-size:1rem; }
+    .pg-divider { grid-column:1/-1; margin:1.2rem 0 0; padding-top:.8rem; border-top:1px solid var(--line); color:var(--muted); font-weight:700; }
+    .pg ul { list-style:none; padding:0; margin:0; }
+    .pg li { margin:0; }
+    .pg button { all:unset; cursor:pointer; display:flex; gap:.55rem; align-items:center; min-height:36px; }
+    .pg button .nm { color:var(--green); text-decoration:underline; text-underline-offset:.2em; }
+    .pg button:focus-visible { outline:3px solid #a56516; }
+    .lbl { flex:0 0 auto; min-width:2.7rem; text-align:center; border-radius:999px; padding:.05rem .35rem; color:#fff; background:var(--c); font-size:.78rem; font-weight:700; font-variant-numeric:tabular-nums; }
     footer { border-top:1px solid var(--line); padding-block:1.5rem; color:var(--muted); font-size:.85rem; }
     @media (max-width:760px) { .grid3 { grid-template-columns:1fr; } }
     @media (max-width:640px) {
@@ -81,7 +86,6 @@
       .hero { padding-block:3rem 2rem; }
       .card { padding:1rem; }
       .timeline li { grid-template-columns:4.6rem minmax(0,1fr); gap:.55rem; }
-      .place-list { columns:1; }
     }
     @media print {
       .nav, #map, .filters { display:none; }
@@ -143,8 +147,8 @@
         <span style="--c:#8a5a3c">咖啡・甜點</span>
         <span style="--c:#2f8f8a">按摩</span>
       </div>
-      <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程，所以「全部」看起來會比較遠。「其他景點」「吃喝・按摩」是還沒排進行程的候選。飯店位置依地址標示，可能有些微誤差。</p>
-      <ol class="place-list" id="place-list"></ol>
+      <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程，所以「全部」看起來會比較遠。下方清單依天數編號（D1-1 = 第 1 天第 1 站），地圖上的編號相同；「景／食／按」是還沒排進行程的候選。飯店位置依地址標示，可能有些微誤差。</p>
+      <div class="place-groups" id="place-list"></div>
     </section>
 
     <section id="days" aria-labelledby="days-title">
@@ -696,62 +700,104 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5', idea:'#5f7f8f', cafe:'#8a5a3c', massage:'#2f8f8a' };
-    const PLACES = [
-      { n:'Narinthra Heritage（住 12/17–19）', t:'hotel', p:[18.7872,98.9914], d:[1,2,3] },
-      { n:'Meliá Chiang Mai（住 12/19–21）', t:'hotel', p:[18.78548,99.00284], d:[3,4,5] },
-      { n:'Maladee Rendezvous（住 12/21–22）', t:'hotel', p:[18.7796,99.0042], d:[5,6] },
-      { n:'清邁機場 CNX', t:'airport', p:[18.7668,98.9649], d:[1,5,6] },
-      { n:'塔佩門', t:'sight', p:[18.7877413,98.993369], d:[1], u:'https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7' },
-      { n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], d:[2], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
-      { n:'大象自然公園（備選）', t:'sight', p:[19.2144077,98.8589575], d:[], g:'other', u:'https://maps.app.goo.gl/jnsiifPsk8AR4PPX7' },
-      { n:'契迪龍寺', t:'sight', p:[18.7869,98.9867], d:[2] },
-      { n:'Huen Muan Jai', t:'food', p:[18.7998203,98.9754726], d:[2] },
-      { n:'Jing Jai 週末市集', t:'market', p:[18.8059844,98.9956547], d:[3], u:'https://maps.app.goo.gl/XUVFMTw29j9wHf7J6' },
-      { n:'大象便便造紙公園', t:'sight', p:[18.9254422,98.9316088], d:[3], u:'https://maps.app.goo.gl/qTWfpU1Chy7jcVw39' },
-      { n:'清邁夜市 Night Bazaar', t:'market', p:[18.7858,99.0008], d:[3,5] },
-      { n:'Coconut Market 椰林市集', t:'market', p:[18.8177712,99.0101074], d:[4], u:'https://maps.app.goo.gl/fidp9qG5ukJ5WvLj6' },
-      { n:'GINGER FARM kitchen（One Nimman）', t:'food', p:[18.8001262,98.9680725], d:[4] },
-      { n:'清邁夜間動物園', t:'sight', p:[18.7423503,98.9173241], d:[4], u:'https://maps.app.goo.gl/RQ6puTpuwM9KKuzc7' },
-      { n:'瓦洛洛市場', t:'market', p:[18.7898494,99.0009964], d:[5], u:'https://maps.app.goo.gl/EMyaaQrNVaRYfMz17' },
-      { n:'帕辛寺', t:'sight', p:[18.7885,98.9822], d:[6] },
-      { n:'Khao Soi Nimman', t:'food', p:[18.7979705,98.9692785], d:[], g:'eat' },
-      { n:'素帖山雙龍寺', t:'idea', p:[18.8050094,98.9221843], d:[], g:'other' },
-      { n:'皇家花園 Rajapruek', t:'idea', p:[18.7510347,98.9229109], d:[], g:'other' },
-      { n:'清邁動物園', t:'idea', p:[18.8094372,98.9481051], d:[], g:'other' },
-      { n:'悟孟寺', t:'idea', p:[18.7831026,98.9525787], d:[], g:'other' },
-      { n:'Baan Kang Wat 藝術村', t:'idea', p:[18.7767499,98.9482643], d:[], g:'other' },
-      { n:'博桑紙傘村', t:'idea', p:[18.7672525,99.0766220], d:[], g:'other' },
-      { n:'詩麗吉皇后植物園', t:'idea', p:[18.8986857,98.8605412], d:[], g:'other' },
-      { n:'蘭花蝴蝶園', t:'idea', p:[18.9194505,98.9342216], d:[], g:'other' },
-      { n:'輝東濤湖', t:'idea', p:[18.8678907,98.9401037], d:[], g:'other' },
-      { n:'烏萊週六夜市', t:'idea', p:[18.7809054,98.9878863], d:[], g:'other' },
-      { n:'Huen Phen', t:'food', p:[18.7858,98.9852], d:[], g:'eat' },
-      { n:'Khao Soi Khun Yai', t:'food', p:[18.7953,98.9833], d:[], g:'eat' },
-      { n:'Khao Soi Mae Sai', t:'food', p:[18.7998,98.9752], d:[], g:'eat' },
-      { n:'Kuakai Nimman', t:'food', p:[18.7942,98.9693], d:[], g:'eat' },
-      { n:'Huan Soontaree', t:'food', p:[18.8308,98.9943], d:[], g:'eat' },
-      { n:'The Good View', t:'food', p:[18.7903,99.0037], d:[], g:'eat' },
-      { n:'Fern Forest Cafe', t:'cafe', p:[18.7934,98.9820], d:[], g:'eat' },
-      { n:'Early Owls', t:'cafe', p:[18.8057,98.9889], d:[], g:'eat' },
-      { n:'Fleur Cafe & Eatery', t:'cafe', p:[18.9069,98.9068], d:[], g:'eat' },
-      { n:'Forest Bake', t:'cafe', p:[18.7924,99.0051], d:[], g:'eat' },
-      { n:'Kanom Mae 椰奶湯圓', t:'cafe', p:[18.7919,98.9579], d:[], g:'eat' },
-      { n:'7 Senses Gelato', t:'cafe', p:[18.7969,98.9696], d:[], g:'eat' },
-      { n:'Wanlamun Rim Nam 下午茶', t:'cafe', p:[18.7910,99.0030], d:[], g:'eat' },
-      { n:'Lila Thai Massage', t:'massage', p:[18.7877,98.9924], d:[], g:'eat' },
-      { n:'Fah Lanna Spa', t:'massage', p:[18.7930,98.9860], d:[], g:'eat' },
-      { n:"Let's Relax Pavilion", t:'massage', p:[18.7826,99.0006], d:[], g:'eat' },
-      { n:'Oasis Spa Lanna', t:'massage', p:[18.7874,98.9820], d:[], g:'eat' }
+    // Places used in the daily itinerary (can appear on several days)
+    const PL = {
+      narinthra:{ n:'Narinthra Heritage（住 12/17–19）', t:'hotel', p:[18.7872,98.9914] },
+      melia:{ n:'Meliá Chiang Mai（住 12/19–21）', t:'hotel', p:[18.78548,99.00284] },
+      maladee:{ n:'Maladee Rendezvous（三人住 12/21–22）', t:'hotel', p:[18.7796,99.0042] },
+      cnx:{ n:'清邁機場 CNX', t:'airport', p:[18.7668,98.9649] },
+      thaphae:{ n:'塔佩門', t:'sight', p:[18.7877413,98.993369], u:'https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7' },
+      heh:{ n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
+      chedi:{ n:'契迪龍寺', t:'sight', p:[18.7869,98.9867] },
+      huen:{ n:'Huen Muan Jai（晚餐）', t:'food', p:[18.7998203,98.9754726] },
+      jingjai:{ n:'Jing Jai 週末市集', t:'market', p:[18.8059844,98.9956547], u:'https://maps.app.goo.gl/XUVFMTw29j9wHf7J6' },
+      poo:{ n:'大象便便造紙公園', t:'sight', p:[18.9254422,98.9316088], u:'https://maps.app.goo.gl/qTWfpU1Chy7jcVw39' },
+      bazaar:{ n:'清邁夜市 Night Bazaar', t:'market', p:[18.7858,99.0008] },
+      coconut:{ n:'Coconut Market 椰林市集', t:'market', p:[18.8177712,99.0101074], u:'https://maps.app.goo.gl/fidp9qG5ukJ5WvLj6' },
+      ginger:{ n:'GINGER FARM kitchen（午餐）', t:'food', p:[18.8001262,98.9680725] },
+      safari:{ n:'清邁夜間動物園', t:'sight', p:[18.7423503,98.9173241], u:'https://maps.app.goo.gl/RQ6puTpuwM9KKuzc7' },
+      warorot:{ n:'瓦洛洛市場', t:'market', p:[18.7898494,99.0009964], u:'https://maps.app.goo.gl/EMyaaQrNVaRYfMz17' },
+      singh:{ n:'帕辛寺', t:'sight', p:[18.7885,98.9822] }
+    };
+    const ROUTE = [
+      ['12/17（四）', ['cnx','narinthra','thaphae']],
+      ['12/18（五）', ['heh','chedi','huen']],
+      ['12/19（六）', ['jingjai','poo','melia','bazaar']],
+      ['12/20（日）', ['coconut','ginger','safari']],
+      ['12/21（一）', ['cnx','warorot','maladee','bazaar']],
+      ['12/22（二）', ['singh','cnx']]
     ];
+    const EXTRA = [
+      { key:'other', title:'其他景點', pre:'景', items:[
+        { n:'大象自然公園（大象園備選）', t:'sight', p:[19.2144077,98.8589575], u:'https://maps.app.goo.gl/jnsiifPsk8AR4PPX7' },
+        { n:'素帖山雙龍寺', t:'idea', p:[18.8050094,98.9221843] },
+        { n:'皇家花園 Rajapruek', t:'idea', p:[18.7510347,98.9229109] },
+        { n:'清邁動物園', t:'idea', p:[18.8094372,98.9481051] },
+        { n:'悟孟寺', t:'idea', p:[18.7831026,98.9525787] },
+        { n:'Baan Kang Wat 藝術村', t:'idea', p:[18.7767499,98.9482643] },
+        { n:'博桑紙傘村', t:'idea', p:[18.7672525,99.0766220] },
+        { n:'詩麗吉皇后植物園', t:'idea', p:[18.8986857,98.8605412] },
+        { n:'蘭花蝴蝶園', t:'idea', p:[18.9194505,98.9342216] },
+        { n:'輝東濤湖', t:'idea', p:[18.8678907,98.9401037] },
+        { n:'烏萊週六夜市', t:'idea', p:[18.7809054,98.9878863] }
+      ]},
+      { key:'eat', title:'餐廳・咖啡・甜點', pre:'食', items:[
+        { n:'Khao Soi Nimman', t:'food', p:[18.7979705,98.9692785] },
+        { n:'Huen Phen', t:'food', p:[18.7858,98.9852] },
+        { n:'Khao Soi Khun Yai', t:'food', p:[18.7953,98.9833] },
+        { n:'Khao Soi Mae Sai', t:'food', p:[18.7998,98.9752] },
+        { n:'Kuakai Nimman', t:'food', p:[18.7942,98.9693] },
+        { n:'Huan Soontaree', t:'food', p:[18.8308,98.9943] },
+        { n:'The Good View', t:'food', p:[18.7903,99.0037] },
+        { n:'Fern Forest Cafe', t:'cafe', p:[18.7934,98.9820] },
+        { n:'Early Owls', t:'cafe', p:[18.8057,98.9889] },
+        { n:'Fleur Cafe & Eatery', t:'cafe', p:[18.9069,98.9068] },
+        { n:'Forest Bake', t:'cafe', p:[18.7924,99.0051] },
+        { n:'Kanom Mae 椰奶湯圓', t:'cafe', p:[18.7919,98.9579] },
+        { n:'7 Senses Gelato', t:'cafe', p:[18.7969,98.9696] },
+        { n:'Wanlamun Rim Nam 下午茶', t:'cafe', p:[18.7910,99.0030] }
+      ]},
+      { key:'eat', title:'按摩', pre:'按', items:[
+        { n:'Lila Thai Massage', t:'massage', p:[18.7877,98.9924] },
+        { n:'Fah Lanna Spa', t:'massage', p:[18.7930,98.9860] },
+        { n:"Let's Relax Pavilion", t:'massage', p:[18.7826,99.0006] },
+        { n:'Oasis Spa Lanna', t:'massage', p:[18.7874,98.9820] }
+      ]}
+    ];
+
+    const places = [], rows = [];
+    const add = (x, key, lb) => {
+      if (!x.labels) { x.labels = []; x.at = {}; places.push(x); }
+      x.labels.push(lb); x.at[key] = lb;
+    };
+    const groups = [
+      ...ROUTE.map(([date, ids], di) => ({ title:`Day ${di + 1}｜${date}`, key:String(di + 1),
+        list: ids.map((id, j) => ({ x:PL[id], lb:`${di + 1}-${j + 1}` })) })),
+      ...EXTRA.map(g => ({ title:g.title, key:g.key, extra:true, list: g.items.map((x, j) => ({ x, lb:g.pre + (j + 1) })) }))
+    ];
+    groups.forEach(g => g.list.forEach(r => add(r.x, g.key, r.lb)));
+
     const navUrl = x => x.u || `https://www.google.com/maps/search/?api=1&query=${x.p[0]},${x.p[1]}`;
-    const list = document.getElementById('place-list');
-    const items = PLACES.map((x, i) => {
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = x.n;
-      li.append(b);
-      list.append(li);
-      return { x, li, b, i };
+    const box = document.getElementById('place-list');
+    let divided = false;
+    groups.forEach(g => {
+      if (g.extra && !divided) {
+        divided = true;
+        const d = document.createElement('p'); d.className = 'pg-divider'; d.textContent = '還沒排進行程（候選）'; box.append(d);
+      }
+      const div = document.createElement('div'); div.className = 'pg';
+      const h = document.createElement('h4'); h.textContent = g.title;
+      const ul = document.createElement('ul');
+      g.list.forEach(({ x, lb }) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button'); b.type = 'button';
+        const tag = document.createElement('span'); tag.className = 'lbl'; tag.style.setProperty('--c', COLORS[x.t]);
+        tag.textContent = g.extra ? lb : 'D' + lb;
+        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = x.n;
+        b.append(tag, nm); li.append(b); ul.append(li);
+        rows.push({ x, li, b });
+      });
+      div.append(h, ul); box.append(div);
     });
 
     if (window.L) {
@@ -761,36 +807,36 @@
         maxZoom:19,
         attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'
       }).addTo(map);
-      items.forEach(it => {
-        const { x, i } = it;
-        const icon = L.divIcon({ className:'', iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28],
-          html:`<div class="pin" style="background:${COLORS[x.t]}"><b>${i + 1}</b></div>` });
-        const days = x.d.length ? x.d.map(d => `D${d}`).join('、') : (x.g === 'eat' ? '吃喝・按摩' : '候選');
-        it.m = L.marker(x.p, { icon, title:x.n }).addTo(map)
-          .bindPopup(`<strong>${x.n}</strong><br>${days}<br><a href="${navUrl(x)}" target="_blank" rel="noopener">開 Google 地圖</a>`);
-        it.b.addEventListener('click', () => {
-          map.setView(x.p, 15);
-          it.m.openPopup();
-          document.getElementById('map').scrollIntoView({ behavior:'smooth', block:'center' });
-        });
+      const icon = (x, lb) => L.divIcon({ className:'', iconSize:[34,34], iconAnchor:[17,34], popupAnchor:[0,-32],
+        html:`<div class="pin" style="background:${COLORS[x.t]}"><b>${lb}</b></div>` });
+      places.forEach(x => {
+        const tags = x.labels.map(l => /^\d/.test(l) ? 'D' + l : l).join('、');
+        x.m = L.marker(x.p, { icon:icon(x, x.labels[0]), title:x.n }).addTo(map)
+          .bindPopup(`<strong>${x.n}</strong><br>${tags}<br><a href="${navUrl(x)}" target="_blank" rel="noopener">開 Google 地圖</a>`);
       });
-      const show = day => {
-        const active = items.filter(it => day === 'all' || (isNaN(day) ? it.x.g === day : it.x.d.includes(Number(day))));
-        items.forEach(it => {
-          const on = active.includes(it);
-          it.m.setOpacity(on ? 1 : 0.25);
-          it.m.setZIndexOffset(on ? 1000 : 0);
-          it.li.classList.toggle('dim', !on);
+      rows.forEach(({ x, b }) => b.addEventListener('click', () => {
+        map.setView(x.p, 15);
+        x.m.openPopup();
+        document.getElementById('map').scrollIntoView({ behavior:'smooth', block:'center' });
+      }));
+      const show = key => {
+        const active = places.filter(x => key === 'all' || key in x.at);
+        places.forEach(x => {
+          const on = active.includes(x);
+          x.m.setIcon(icon(x, key !== 'all' && x.at[key] ? x.at[key] : x.labels[0]));
+          x.m.setOpacity(on ? 1 : 0.25);
+          x.m.setZIndexOffset(on ? 1000 : 0);
         });
-        map.fitBounds(L.latLngBounds(active.map(it => it.x.p)), { padding:[30,30], maxZoom:15 });
-        document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === day)));
+        rows.forEach(r => r.li.classList.toggle('dim', !active.includes(r.x)));
+        map.fitBounds(L.latLngBounds(active.map(x => x.p)), { padding:[30,30], maxZoom:15 });
+        document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === key)));
       };
       document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => show(b.dataset.day)));
       show('all');
     } else {
       document.getElementById('map').innerHTML = '<p style="padding:1rem">地圖需要網路才能顯示，可以先點下面的地點清單開 Google 地圖。</p>';
       document.querySelector('.filters').hidden = true;
-      items.forEach(({ x, b }) => b.addEventListener('click', () => window.open(navUrl(x), '_blank', 'noopener')));
+      rows.forEach(({ x, b }) => b.addEventListener('click', () => window.open(navUrl(x), '_blank', 'noopener')));
     }
   </script>
 </body>
