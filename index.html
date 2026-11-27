@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245b4e">
+  <meta name="robots" content="noindex, nofollow">
+  <title>清邁家庭旅行｜2026.12.17–12.22</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root { --paper:#f7f5ef; --ink:#263d35; --muted:#5a6b63; --green:#245b4e; --line:#dce3da; --soft:#eaf1e8; --amber:#8a5a12; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:4.5rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.75 system-ui,"Microsoft JhengHei",sans-serif; }
+    a { color:var(--green); text-underline-offset:.2em; overflow-wrap:anywhere; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #a56516; outline-offset:3px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(2rem,6vw,3.4rem); line-height:1.25; margin-bottom:.8rem; }
+    h2 { font-size:1.5rem; line-height:1.4; }
+    h3 { font-size:1.12rem; line-height:1.5; margin-bottom:.5rem; }
+    p { margin-bottom:.7rem; }
+    .wrap { width:min(100% - 2rem,1080px); margin-inline:auto; }
+    .hero { position:relative; color:#fff; padding:4.5rem 0 3rem; background:#1d3b33 url("images/hero-wat-phra-singh.jpg") center/cover no-repeat; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(16,36,30,.35),rgba(16,36,30,.8)); }
+    .hero .wrap { position:relative; }
+    .eyebrow { font-size:.85rem; letter-spacing:.14em; opacity:.92; }
+    .nav { position:sticky; top:0; z-index:1000; background:#fff; border-bottom:1px solid var(--line); }
+    .nav .wrap { display:flex; gap:.2rem; overflow-x:auto; padding-block:.35rem; }
+    .nav a { flex:0 0 auto; padding:.6rem .75rem; text-decoration:none; font-weight:650; min-height:44px; }
+    main { padding-block:1.5rem 3rem; }
+    section { margin-block:2.2rem; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.2rem; min-width:0; overflow:hidden; }
+    .card p:last-child { margin-bottom:0; }
+    .card.photo { padding:0; }
+    .card.photo img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+    .card.photo .body { padding:1rem 1.2rem 1.2rem; }
+    .badge { display:inline-block; border-radius:999px; padding:.1rem .6rem; background:var(--soft); color:var(--green); font-size:.8rem; font-weight:700; }
+    .pending { background:#fff2d8; color:var(--amber); }
+    .secondary { background:#eef0f3; color:#495365; }
+    .meta { color:var(--muted); font-size:.9rem; }
+    .notice { border-left:4px solid #b17826; background:#fff7e7; padding:.9rem 1.1rem; border-radius:0 12px 12px 0; }
+    .soft { background:var(--soft); padding:.9rem 1.1rem; border-radius:12px; }
+    .flight { font-size:1.1rem; font-weight:700; }
+    .blank { display:inline-block; min-width:6rem; border-bottom:1px dashed var(--muted); }
+    .day { margin-bottom:1rem; }
+    .day-head { display:flex; flex-wrap:wrap; gap:.5rem .7rem; align-items:baseline; margin-bottom:.6rem; }
+    .day-head h3 { margin:0; }
+    .day-date { color:var(--green); font-weight:750; }
+    .area { color:var(--muted); font-size:.9rem; margin-bottom:.4rem; }
+    .timeline { list-style:none; padding:0; margin:0; }
+    .timeline li { display:grid; grid-template-columns:5.6rem minmax(0,1fr); gap:.7rem; padding:.6rem 0; border-top:1px solid var(--line); }
+    .timeline .t { color:var(--muted); font-weight:650; font-variant-numeric:tabular-nums; }
+    .timeline p { margin:.2rem 0 0; }
+    .car { color:#6b4f12; }
+    .links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+    .links a { padding:.45rem .8rem; border:1px solid var(--line); border-radius:10px; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+    ul { padding-left:1.25rem; }
+    li { margin-bottom:.35rem; }
+    details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:.8rem 1rem; margin-block:.7rem; }
+    summary { cursor:pointer; font-weight:700; min-height:44px; display:list-item; }
+    #map { height:min(70vh,520px); border-radius:18px; border:1px solid var(--line); background:#e8ece6; }
+    .filters { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+    .filters button { font:inherit; font-size:.9rem; background:#fff; color:var(--green); border:1px solid var(--line); border-radius:999px; padding:.4rem .85rem; min-height:44px; cursor:pointer; }
+    .filters button[aria-pressed="true"] { background:var(--green); color:#fff; border-color:var(--green); }
+    .legend { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin-top:.6rem; font-size:.9rem; color:var(--muted); }
+    .legend span::before { content:""; display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.35rem; vertical-align:-.05rem; background:var(--c); }
+    .pin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); display:grid; place-items:center; }
+    .pin b { transform:rotate(45deg); color:#fff; font:700 13px/1 system-ui,sans-serif; }
+    .dim { opacity:.25; }
+    .place-list { columns:2; column-gap:1.5rem; padding-left:1.4rem; margin-top:1rem; }
+    .place-list li { break-inside:avoid; }
+    .place-list button { all:unset; cursor:pointer; color:var(--green); text-decoration:underline; text-underline-offset:.2em; }
+    .place-list button:focus-visible { outline:3px solid #a56516; }
+    footer { border-top:1px solid var(--line); padding-block:1.5rem; color:var(--muted); font-size:.85rem; }
+    @media (max-width:760px) { .grid3 { grid-template-columns:1fr; } }
+    @media (max-width:640px) {
+      .grid { grid-template-columns:1fr; }
+      .hero { padding-block:3rem 2rem; }
+      .card { padding:1rem; }
+      .timeline li { grid-template-columns:4.6rem minmax(0,1fr); gap:.55rem; }
+      .place-list { columns:1; }
+    }
+    @media print {
+      .nav, #map, .filters { display:none; }
+      .hero { color:#000; background:none; padding:0; }
+      .hero::before { display:none; }
+      .card, details { break-inside:avoid; }
+      details > :not(summary) { display:block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">CHIANG MAI · FAMILY TRIP</p>
+      <h1>清邁，一家人的旅行</h1>
+      <p>2026 年 12 月 17 日（四）– 12 月 22 日（二）</p>
+      <p>爸媽、姊姊、我們夫妻＋兩個孩子（快 3 歲、快 4 歲）</p>
+    </div>
+  </header>
+  <nav class="nav" aria-label="行程導覽">
+    <div class="wrap">
+      <a href="#map-section">地圖</a>
+      <a href="#days">每日行程</a>
+      <a href="#overview">航班住宿</a>
+      <a href="#transport">交通</a>
+      <a href="#places">景點</a>
+      <a href="#food">吃什麼</a>
+      <a href="#tips">旅行提醒</a>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <aside class="notice" aria-label="行程說明">
+      每天大致是<strong>上午一個、下午一到兩個行程</strong>，同一天盡量排在同一區；較長的車程排在午睡時段。行程都可以視當天狀況刪減。
+      時間為當地時間，清邁比台灣慢 1 小時。
+    </aside>
+
+    <section id="map-section" aria-labelledby="map-title">
+      <h2 id="map-title">地圖｜我們會去哪些地方</h2>
+      <div class="filters" role="group" aria-label="依日期篩選地圖">
+        <button type="button" data-day="all" aria-pressed="true">全部</button>
+        <button type="button" data-day="1" aria-pressed="false">12/17</button>
+        <button type="button" data-day="2" aria-pressed="false">12/18</button>
+        <button type="button" data-day="3" aria-pressed="false">12/19</button>
+        <button type="button" data-day="4" aria-pressed="false">12/20</button>
+        <button type="button" data-day="5" aria-pressed="false">12/21</button>
+        <button type="button" data-day="6" aria-pressed="false">12/22</button>
+      </div>
+      <div id="map" role="region" aria-label="清邁行程地圖"></div>
+      <div class="legend" aria-label="圖例">
+        <span style="--c:#245b4e">住宿</span>
+        <span style="--c:#c0702a">景點</span>
+        <span style="--c:#7a4fa0">市集</span>
+        <span style="--c:#b8434b">餐廳</span>
+        <span style="--c:#4a6fa5">機場</span>
+      </div>
+      <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程，所以「全部」看起來會比較遠。飯店位置依地址標示，可能有些微誤差。</p>
+      <ol class="place-list" id="place-list"></ol>
+    </section>
+
+    <section id="days" aria-labelledby="days-title">
+      <h2 id="days-title">每日行程</h2>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁、古城散步</h3><span class="badge">七人</span></div>
+        <p class="area">古城｜住 Narinthra Heritage</p>
+        <ul class="timeline">
+          <li><span class="t">13:05</span><div>JX751 桃園 T2 起飛</div></li>
+          <li><span class="t">16:00</span><div>抵達清邁，入境、領行李</div></li>
+          <li><span class="t">17:00</span><div class="car">🚐 預約接機 → 飯店（約 15–20 分鐘）</div></li>
+          <li><span class="t">18:00</span><div>步行到塔佩門（約 200 公尺）拍照、散步</div></li>
+          <li><span class="t">18:30</span><div>古城內晚餐，早點休息</div></li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/18（五）· D2</span><h3>大象日＋古城寺廟</h3><span class="badge pending">需預約</span></div>
+        <p class="area">城北 Mae Taeng → 回古城</p>
+        <ul class="timeline">
+          <li><span class="t">07:00</span><div class="car">🚐 Happy Elephant Home 飯店接送（約 07:00–07:30 接），車程約 1 小時</div></li>
+          <li><span class="t">08:30</span><div>換上克倫族衣服、認識大象、一起準備大象的食物、餵食</div></li>
+          <li><span class="t">10:30</span><div>陪大象走到河邊，看牠們洗澡玩水（大人可以下水，孩子在岸邊看就好）</div></li>
+          <li><span class="t">12:00</span><div>園區午餐（已含）</div></li>
+          <li><span class="t">12:30</span><div class="car">🚐 回程約 1 小時（約 13:00–13:30 到飯店）· <strong>孩子車上午睡</strong></div></li>
+          <li><span class="t">15:30</span><div>契迪龍寺 Wat Chedi Luang（古城內，短程叫車）<p class="meta">進寺廟需遮肩、過膝。</p></div></li>
+          <li><span class="t">18:00</span><div>晚餐：Huen Muan Jai 北泰料理（古城北邊，約 10 分鐘車程）</div></li>
+        </ul>
+        <p class="soft">要帶：毛巾、拖鞋、防蚊液、防曬、孩子的替換衣物。備選：大象自然公園（就在隔壁約 1 公里，時間差不多）。</p>
+      </article>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/19（六）· D3</span><h3>週末市集＋大象便便造紙公園，換飯店</h3><span class="badge pending">建議包車</span></div>
+        <p class="area">古城 → 城北 Mae Rim → 夜市區｜住 Meliá Chiang Mai</p>
+        <ul class="timeline">
+          <li><span class="t">08:00</span><div class="car">🚐 退房，包車先把行李送到 Meliá 寄放（約 10 分鐘）</div></li>
+          <li><span class="t">08:45</span><div>Jing Jai 週末市集：在市集吃早餐、逛手作攤（約 15 分鐘車程）</div></li>
+          <li><span class="t">10:45</span><div class="car">🚐 往 Mae Rim（約 25–30 分鐘）</div></li>
+          <li><span class="t">11:15</span><div>Elephant POOPOOPAPER Park：導覽＋自己做便便紙；有小遊戲區</div></li>
+          <li><span class="t">12:45</span><div>園區咖啡廳或附近簡單午餐</div></li>
+          <li><span class="t">13:30</span><div class="car">🚐 回 Meliá 約 40 分鐘 · <strong>孩子車上午睡</strong></div></li>
+          <li><span class="t">15:00</span><div>Meliá 入住、玩泳池</div></li>
+          <li><span class="t">18:00</span><div>步行到清邁夜市（Night Bazaar）逛街、晚餐</div></li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/20（日）· D4</span><h3>椰林市集＋夜間動物園下午場＋尼曼</h3><span class="badge pending">建議包車</span></div>
+        <p class="area">東北 Fa Ham → 西南動物園 → 尼曼區</p>
+        <ul class="timeline">
+          <li><span class="t">08:30</span><div class="car">🚐 往 Coconut Market（約 15–20 分鐘）</div></li>
+          <li><span class="t">08:45</span><div>Coconut Market 椰林市集：吃早餐、拍照（只在週五到週日上午開）</div></li>
+          <li><span class="t">10:45</span><div class="car">🚐 往尼曼區（約 20 分鐘）</div></li>
+          <li><span class="t">11:15</span><div>午餐：GINGER FARM kitchen（One Nimman，11:00 開門）</div></li>
+          <li><span class="t">12:45</span><div class="car">🚐 往清邁夜間動物園（約 25–30 分鐘）· <strong>車上小睡</strong></div></li>
+          <li><span class="t">13:30</span><div>Day Safari 遊園車（下午場，兩區合計約 1 小時）＋步行區<p class="meta">班次以現場公告為準。</p></div></li>
+          <li><span class="t">16:30</span><div class="car">🚐 回 Meliá（約 30 分鐘）</div></li>
+          <li><span class="t">18:00</span><div>晚餐：飯店附近。若還有體力，可去古城週日夜市（人潮很多，孩子要牽好）</div></li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>瓦洛洛市場、濱河散步；四人回台</h3><span class="badge pending">四人航班待補</span></div>
+        <p class="area">濱河區｜三人改住 Maladee Rendezvous</p>
+        <ul class="timeline">
+          <li><span class="t">09:00</span><div>瓦洛洛市場 Warorot：買零食、乾貨伴手禮（離 Meliá 約 1 公里）</div></li>
+          <li><span class="t">10:30</span><div>濱河（Ping River）散步、咖啡</div></li>
+          <li><span class="t">11:30</span><div>回飯店整理，12:00 前退房</div></li>
+          <li><span class="t">四人</span><div class="car">🚐 依航班去機場（約 15–20 分鐘）</div></li>
+          <li><span class="t">三人</span><div>行李寄放 Maladee（同一條路）→ 午餐、休息 → 15:00 入住</div></li>
+          <li><span class="t">三人 16:00</span><div>泰式按摩或飯店泳池</div></li>
+          <li><span class="t">三人 18:00</span><div>步行到夜市晚餐</div></li>
+        </ul>
+      </article>
+
+      <article class="card day">
+        <div class="day-head"><span class="day-date">12/22（二）· D6</span><h3>帕辛寺、回台</h3><span class="badge">爸媽＋姊姊</span></div>
+        <p class="area">古城 → 機場</p>
+        <ul class="timeline">
+          <li><span class="t">09:30</span><div>帕辛寺 Wat Phra Singh（叫車約 10–15 分鐘）</div></li>
+          <li><span class="t">11:00</span><div>回飯店退房，行李寄放</div></li>
+          <li><span class="t">11:30</span><div>飯店附近午餐</div></li>
+          <li><span class="t">13:30</span><div class="car">🚐 取行李去機場（約 15 分鐘）</div></li>
+          <li><span class="t">17:00</span><div>JX752 清邁起飛 → 21:30 抵達桃園 T2</div></li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">航班與住宿</h2>
+      <div class="grid3">
+        <article class="card">
+          <h3>去程｜12/17（四）七人</h3>
+          <p class="flight">星宇 JX751 · 經濟艙</p>
+          <p>13:05 桃園 T2 → 16:00 清邁<br><span class="meta">飛行約 3 小時 55 分</span></p>
+        </article>
+        <article class="card">
+          <h3>回程｜12/21（一）一家四口</h3>
+          <p>航班：<span class="blank" aria-label="待補"></span></p>
+          <p>時間：<span class="blank" aria-label="待補"></span></p>
+        </article>
+        <article class="card">
+          <h3>回程｜12/22（二）爸媽＋姊姊</h3>
+          <p class="flight">星宇 JX752</p>
+          <p>17:00 清邁 → 21:30 桃園 T2</p>
+        </article>
+      </div>
+      <div class="grid3" style="margin-top:1rem">
+        <article class="card photo">
+          <img src="images/hotel-narinthra.jpg" alt="Narinthra Heritage 中庭泳池" loading="lazy">
+          <div class="body">
+            <p><span class="badge">12/17–12/19 · 2 晚 · 七人</span></p>
+            <h3>Narinthra Heritage</h3>
+            <p>古城內蘭納風精品旅館，塔佩門旁，有泳池。</p>
+            <p class="meta">3 Ratchadamnoen Rd Soi 4, Phra Singh</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Narinthra+Heritage+Chiang+Mai">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/hotel-melia.jpg" alt="Meliá Chiang Mai 大廳" loading="lazy">
+          <div class="body">
+            <p><span class="badge">12/19–12/21 · 2 晚 · 七人</span></p>
+            <h3>Meliá Chiang Mai</h3>
+            <p>濱河高樓飯店，步行就到夜市；有泳池、頂樓酒吧。入住 15:00／退房 12:00。</p>
+            <p class="meta">46, 48 Charoenprathet Rd, Chang Khlan</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Melia+Chiang+Mai">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/hotel-maladee.jpg" alt="Maladee Rendezvous 花園泳池" loading="lazy">
+          <div class="body">
+            <p><span class="badge">12/21–12/22 · 1 晚 · 爸媽＋姊姊</span></p>
+            <h3>Maladee Rendezvous</h3>
+            <p>花園泳池精品飯店，和 Meliá 在同一條路上。</p>
+            <p class="meta">150/1 Charoen Prathet Rd, Chang Khlan</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Maladee+Rendezvous+Hotel+Chiang+Mai">地圖</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="transport" aria-labelledby="transport-title">
+      <h2 id="transport-title">交通怎麼安排？</h2>
+      <div class="grid">
+        <article class="card">
+          <p><span class="badge">建議</span></p>
+          <h3>出城的日子：包車（司機＋廂型車）</h3>
+          <p>七個人加行李，一般計程車或 Grab 要分兩台。12/19、12/20 一天跑三、四個點又跨城，包一台 10 人座廂型車最省事：不用每站重新叫車，行李和隨身物品能放車上，孩子也能在同一台車上午睡。</p>
+          <p class="meta">可請飯店介紹或找當地包車業者比價，通常以「幾小時／天」計價，記得確認含油錢、過路費與司機超時費用。</p>
+        </article>
+        <article class="card">
+          <p><span class="badge">市區短程</span></p>
+          <h3>Grab／Bolt 叫車</h3>
+          <p>古城、夜市、尼曼之間大多 10–20 分鐘。七人需叫兩台（或一台 6 人座 XL＋一台一般車）。夜市、濱河離 Meliá 很近，可以直接走路。</p>
+          <p class="meta">Grab 可綁信用卡付款，車資在叫車時就會顯示。</p>
+        </article>
+        <article class="card">
+          <p><span class="badge">接送機</span></p>
+          <h3>機場 ↔ 飯店</h3>
+          <p>機場離市區很近（約 15–20 分鐘）。12/17 七人＋行李建議提前預約廂型車；可詢問 Narinthra 是否提供接機。</p>
+        </article>
+        <article class="card">
+          <p><span class="badge pending">孩子安全座椅</span></p>
+          <h3>兩張兒童座椅</h3>
+          <p>泰國規定幼童乘車應使用兒童安全座椅。叫車通常沒有，包車可事先要求提供兩張並確認適用年齡；若無法保證，考慮自備輕便型座椅或增高墊。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="places" aria-labelledby="places-title">
+      <h2 id="places-title">景點介紹</h2>
+      <div class="grid">
+        <article class="card photo">
+          <img src="images/tha-phae-gate.jpg" alt="清邁古城塔佩門" loading="lazy">
+          <div class="body">
+            <h3>清邁古城｜塔佩門、寺廟</h3>
+            <p>前兩晚就住在古城，塔佩門走路就到。寺廟挑一兩座就好：契迪龍寺（大佛塔遺跡）、帕辛寺（金色佛塔）。</p>
+            <p class="meta">進寺廟需遮肩、過膝，部分殿內要脫鞋。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/happy-elephant-home.jpg" alt="Happy Elephant Home 大象在河裡洗澡" loading="lazy">
+          <div class="body">
+            <h3>Happy Elephant Home <span class="badge">已選這家</span></h3>
+            <p>小型的大象保育園，不騎大象。晨間方案：換上克倫族衣服、認識大象、一起準備食物並餵食，再陪大象走到河邊看牠們洗澡。人少、互動多，很適合小小孩。</p>
+            <p class="meta">約 07:00–07:30 飯店接，13:00–13:30 送回，含午餐。成人 1,800、7 歲以下 900 泰銖，<strong>未滿 4 歲免費</strong>（兩個孩子都免費）。訂金不退，最少 2 人成團。要帶毛巾、拖鞋、防蚊液、防曬。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7">地圖</a><a href="https://www.happyelephanthome.com/?page=package-detail&amp;pid=5">官網方案</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/elephant-nature-park.jpg" alt="大象自然公園一帶的山林" loading="lazy">
+          <div class="body">
+            <h3>大象自然公園 Elephant Nature Park <span class="badge pending">備選</span></h3>
+            <p>清邁最有名的大象保育園，規模大、象群多，以觀察和導覽為主，教育性強，但跟大象的互動比較少，人也比較多。</p>
+            <p class="meta">和 Happy Elephant Home 在同一區，相距約 1 公里，從古城過去都約 1 小時車程，接送時間也差不多。半日晨間方案：成人 2,500、3–11 歲 1,250、0–2 歲 625 泰銖；需提前 24 小時以上預約。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/jnsiifPsk8AR4PPX7">地圖</a><a href="https://elephantnaturepark.org/visit-volunteer/half-day-morning-visit-to-elephant-nature-park/">官網方案</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/poopoopaper.jpg" alt="大象便便紙晾乾中" loading="lazy">
+          <div class="body">
+            <h3>Elephant POOPOOPAPER Park 大象便便造紙公園</h3>
+            <p>認識怎麼把大象便便做成紙，最後自己動手做紙卡、彩繪，旁邊有小遊戲區和咖啡廳。四歲孩子可以參與，三歲孩子大人陪著做。</p>
+            <p class="meta">每日 09:00–17:00，最後導覽 16:00。這裡沒有真的大象。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/qTWfpU1Chy7jcVw39">地圖</a><a href="https://www.poopoopaperpark.com/">官網</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/night-safari.jpg" alt="夜間動物園的犀牛" loading="lazy">
+          <div class="body">
+            <h3>清邁夜間動物園 Night Safari</h3>
+            <p>坐遊園車看長頸鹿、斑馬、犀牛等動物，走路較少。排下午的 Day Safari，不用讓孩子熬夜。</p>
+            <p class="meta">下午場兩區合計約 1 小時，班次以現場為準。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/RQ6puTpuwM9KKuzc7">地圖</a><a href="https://chiangmainightsafari.com/th/ticket/day-safari/">官網下午場</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/jing-jai.jpg" alt="Jing Jai 市集的手作攤位" loading="lazy">
+          <div class="body">
+            <h3>Jing Jai 週末市集</h3>
+            <p>週六、日上午的農夫市集＋手作市集，適合吃早餐、買手作伴手禮。早點去比較涼、攤位也最齊。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/XUVFMTw29j9wHf7J6">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/coconut-market.jpg" alt="市場裡的椰子攤（示意）" loading="lazy">
+          <div class="body">
+            <h3>Coconut Market 椰林市集</h3>
+            <p>椰子林裡的小吃市集，很好拍照。只在週五到週日上午開（約 08:00–15:00），旁邊有水道，孩子要牽好。</p>
+            <p class="meta">照片為清邁椰子攤示意。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/fidp9qG5ukJ5WvLj6">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/warorot-market.jpg" alt="瓦洛洛市場" loading="lazy">
+          <div class="body">
+            <h3>瓦洛洛市場 Warorot Market</h3>
+            <p>在地人的傳統市場，買乾貨、零食、伴手禮。離 Meliá 約 1 公里，逛 45–60 分鐘就好。</p>
+            <p class="meta">回台不能帶肉類製品。</p>
+            <div class="links"><a href="https://maps.app.goo.gl/EMyaaQrNVaRYfMz17">地圖</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="food" aria-labelledby="food-title">
+      <h2 id="food-title">吃什麼</h2>
+      <div class="grid3">
+        <article class="card">
+          <p><span class="badge">12/20 午餐</span></p>
+          <h3>GINGER FARM kitchen</h3>
+          <p>One Nimman 裡的泰式家常／北泰料理，適合多人點菜分食，不加味精。</p>
+          <p class="meta">每日 11:00–22:00 · +66 52 080 928</p>
+          <div class="links"><a href="https://www.gingerfarmkitchen.com/menu-2">菜單</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge">12/18 晚餐</span></p>
+          <h3>Huen Muan Jai</h3>
+          <p>米其林指南推薦的北泰料理，蘭納風木屋，有室內和戶外座位。</p>
+          <p class="meta">24 Ratchaphruek Rd · 北泰菜偏辣，孩子點不辣的菜</p>
+          <div class="links"><a href="https://guide.michelin.com/gb/en/chiang-mai-region/chiang-mai/restaurant/huen-muan-jai">米其林介紹</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">備選</span></p>
+          <h3>Khao Soi Nimman</h3>
+          <p>清邁代表性的咖哩麵（Khao Soi），大人可以嚐鮮；湯底本身帶辣。</p>
+          <p class="meta">尼曼路 7 巷</p>
+        </article>
+      </div>
+      <p class="soft" style="margin-top:1rem">點餐小技巧：<strong>“Mai phet” / “No spicy, please.”</strong>（不要辣）。孩子的餐點可以點炒飯、烤雞、蛋包飯（Khai Jiao）等通常不辣的料理。</p>
+    </section>
+
+    <section id="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title">旅行提醒</h2>
+      <details open>
+        <summary>入境泰國</summary>
+        <ul>
+          <li>台灣護照免簽，每次最多停留 30 天。護照效期要 6 個月以上（孩子也是）。</li>
+          <li><strong>出發前 3 天內</strong>（12/14 之後）每個人都要填 <a href="https://tdac.immigration.go.th/arrival-card/">TDAC 泰國電子入境卡</a>，免費；不要用要收費的代辦網站。</li>
+          <li>入境時可能會被抽查：回程機票、住宿證明、現金（官方標準每人 2 萬泰銖、每家庭 4 萬泰銖或等值外幣）。</li>
+        </ul>
+        <p class="meta">資料來源：<a href="https://www.roc-taiwan.org/th/post/11266.html">駐泰國台北經濟文化辦事處</a>，出發前再看一次是否更新。</p>
+      </details>
+      <details open>
+        <summary>衣服、天氣、健康</summary>
+        <ul>
+          <li>12 月是清邁的涼季，白天舒服、早晚偏涼，帶薄外套；白天太陽仍大，帶帽子和防曬。</li>
+          <li>帶好走的鞋。進寺廟要遮肩、過膝。</li>
+          <li>戶外、市集、河邊會有蚊子，帶兒童可用的防蚊液。</li>
+          <li>喝瓶裝水；市集選現做、熱的食物，吃之前洗手。</li>
+          <li>常備藥（孩子退燒、腸胃藥）帶足，並保留包裝或英文說明；記得保旅平險。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>錢與網路</summary>
+        <ul>
+          <li>市集、小店多收現金，準備一些小面額泰銖；飯店、餐廳、Grab 可刷卡。</li>
+          <li>建議買 eSIM 或在機場辦 SIM 卡，叫車、看地圖都需要網路。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>緊急聯絡</summary>
+        <p>駐泰國代表處急難救助：<a href="tel:+66816664006">+66 81 666 4006</a>。泰國觀光警察：<a href="tel:1155">1155</a>。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>更新：2026/11/27。營業時間、票價以官方最新公告為準。</p>
+      <p>照片：飯店圖片取自家人整理的住宿資料；帕辛寺 Stefan Fussan（CC BY-SA 3.0）、塔佩門 Chainwit.（CC BY 4.0）、大象自然公園 Nina R（CC BY 2.0）、瓦洛洛市場 Department of Tourism Thailand: LannaPhoto（CC BY-SA 3.0）、大象便便紙 Colin and Sarah Northway（CC BY 2.0）、夜間動物園 KungDekZa（CC BY-SA 3.0），來自 Wikimedia Commons；Happy Elephant Home THEfunkyman（CC BY-NC-ND 2.0）、Jing Jai bwaters23（CC BY-NC-SA 2.0）、椰子攤 bwaters23（CC BY-NC-SA 2.0），來自 Flickr。地圖 © Esri、OpenStreetMap contributors。</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5' };
+    const PLACES = [
+      { n:'Narinthra Heritage（住 12/17–19）', t:'hotel', p:[18.7872,98.9914], d:[1,2,3] },
+      { n:'Meliá Chiang Mai（住 12/19–21）', t:'hotel', p:[18.78548,99.00284], d:[3,4,5] },
+      { n:'Maladee Rendezvous（住 12/21–22）', t:'hotel', p:[18.7796,99.0042], d:[5,6] },
+      { n:'清邁機場 CNX', t:'airport', p:[18.7668,98.9649], d:[1,5,6] },
+      { n:'塔佩門', t:'sight', p:[18.7877413,98.993369], d:[1], u:'https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7' },
+      { n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], d:[2], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
+      { n:'大象自然公園（備選）', t:'sight', p:[19.2144077,98.8589575], d:[], u:'https://maps.app.goo.gl/jnsiifPsk8AR4PPX7' },
+      { n:'契迪龍寺', t:'sight', p:[18.7869,98.9867], d:[2] },
+      { n:'Huen Muan Jai', t:'food', p:[18.7998203,98.9754726], d:[2] },
+      { n:'Jing Jai 週末市集', t:'market', p:[18.8059844,98.9956547], d:[3], u:'https://maps.app.goo.gl/XUVFMTw29j9wHf7J6' },
+      { n:'大象便便造紙公園', t:'sight', p:[18.9254422,98.9316088], d:[3], u:'https://maps.app.goo.gl/qTWfpU1Chy7jcVw39' },
+      { n:'清邁夜市 Night Bazaar', t:'market', p:[18.7858,99.0008], d:[3,5] },
+      { n:'Coconut Market 椰林市集', t:'market', p:[18.8177712,99.0101074], d:[4], u:'https://maps.app.goo.gl/fidp9qG5ukJ5WvLj6' },
+      { n:'GINGER FARM kitchen（One Nimman）', t:'food', p:[18.8001262,98.9680725], d:[4] },
+      { n:'清邁夜間動物園', t:'sight', p:[18.7423503,98.9173241], d:[4], u:'https://maps.app.goo.gl/RQ6puTpuwM9KKuzc7' },
+      { n:'瓦洛洛市場', t:'market', p:[18.7898494,99.0009964], d:[5], u:'https://maps.app.goo.gl/EMyaaQrNVaRYfMz17' },
+      { n:'帕辛寺', t:'sight', p:[18.7885,98.9822], d:[6] },
+      { n:'Khao Soi Nimman（備選）', t:'food', p:[18.7979705,98.9692785], d:[] }
+    ];
+    const navUrl = x => x.u || `https://www.google.com/maps/search/?api=1&query=${x.p[0]},${x.p[1]}`;
+    const list = document.getElementById('place-list');
+    const items = PLACES.map((x, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = x.n;
+      li.append(b);
+      list.append(li);
+      return { x, li, b, i };
+    });
+
+    if (window.L) {
+      const map = L.map('map', { scrollWheelZoom:false, tap:true });
+      // Esri tiles work without an API key or referrer (OSM blocks local files / some apps)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom:19,
+        attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors'
+      }).addTo(map);
+      items.forEach(it => {
+        const { x, i } = it;
+        const icon = L.divIcon({ className:'', iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28],
+          html:`<div class="pin" style="background:${COLORS[x.t]}"><b>${i + 1}</b></div>` });
+        const days = x.d.length ? x.d.map(d => `D${d}`).join('、') : '備選';
+        it.m = L.marker(x.p, { icon, title:x.n }).addTo(map)
+          .bindPopup(`<strong>${x.n}</strong><br>${days}<br><a href="${navUrl(x)}" target="_blank" rel="noopener">開 Google 地圖</a>`);
+        it.b.addEventListener('click', () => {
+          map.setView(x.p, 15);
+          it.m.openPopup();
+          document.getElementById('map').scrollIntoView({ behavior:'smooth', block:'center' });
+        });
+      });
+      const show = day => {
+        const active = items.filter(it => day === 'all' || it.x.d.includes(Number(day)));
+        items.forEach(it => {
+          const on = active.includes(it);
+          it.m.setOpacity(on ? 1 : 0.25);
+          it.m.setZIndexOffset(on ? 1000 : 0);
+          it.li.classList.toggle('dim', !on);
+        });
+        map.fitBounds(L.latLngBounds(active.map(it => it.x.p)), { padding:[30,30], maxZoom:15 });
+        document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === day)));
+      };
+      document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => show(b.dataset.day)));
+      show('all');
+    } else {
+      document.getElementById('map').innerHTML = '<p style="padding:1rem">地圖需要網路才能顯示，可以先點下面的地點清單開 Google 地圖。</p>';
+      document.querySelector('.filters').hidden = true;
+      items.forEach(({ x, b }) => b.addEventListener('click', () => window.open(navUrl(x), '_blank', 'noopener')));
+    }
+  </script>
+</body>
+</html>
