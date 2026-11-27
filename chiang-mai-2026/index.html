@@ -98,7 +98,6 @@
       <p class="eyebrow">CHIANG MAI · FAMILY TRIP</p>
       <h1>清邁，一家人的旅行</h1>
       <p>2026 年 12 月 17 日（四）– 12 月 22 日（二）</p>
-      <p>爸媽、姊姊、我們夫妻＋兩個孩子（快 3 歲、快 4 歲）</p>
     </div>
   </header>
   <nav class="nav" aria-label="行程導覽">
@@ -109,6 +108,7 @@
       <a href="#transport">交通</a>
       <a href="#places">景點</a>
       <a href="#food">吃什麼</a>
+      <a href="#massage">按摩</a>
       <a href="#tips">旅行提醒</a>
     </div>
   </nav>
@@ -129,6 +129,8 @@
         <button type="button" data-day="4" aria-pressed="false">12/20</button>
         <button type="button" data-day="5" aria-pressed="false">12/21</button>
         <button type="button" data-day="6" aria-pressed="false">12/22</button>
+        <button type="button" data-day="other" aria-pressed="false">其他景點</button>
+        <button type="button" data-day="eat" aria-pressed="false">吃喝・按摩</button>
       </div>
       <div id="map" role="region" aria-label="清邁行程地圖"></div>
       <div class="legend" aria-label="圖例">
@@ -137,8 +139,11 @@
         <span style="--c:#7a4fa0">市集</span>
         <span style="--c:#b8434b">餐廳</span>
         <span style="--c:#4a6fa5">機場</span>
+        <span style="--c:#5f7f8f">候選景點</span>
+        <span style="--c:#8a5a3c">咖啡・甜點</span>
+        <span style="--c:#2f8f8a">按摩</span>
       </div>
-      <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程，所以「全部」看起來會比較遠。飯店位置依地址標示，可能有些微誤差。</p>
+      <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程，所以「全部」看起來會比較遠。「其他景點」「吃喝・按摩」是還沒排進行程的候選。飯店位置依地址標示，可能有些微誤差。</p>
       <ol class="place-list" id="place-list"></ol>
     </section>
 
@@ -146,7 +151,7 @@
       <h2 id="days-title">每日行程</h2>
 
       <article class="card day">
-        <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁、古城散步</h3><span class="badge">七人</span></div>
+        <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁、古城散步</h3></div>
         <p class="area">古城｜住 Narinthra Heritage</p>
         <ul class="timeline">
           <li><span class="t">13:05</span><div>JX751 桃園 T2 起飛</div></li>
@@ -185,6 +190,7 @@
           <li><span class="t">15:00</span><div>Meliá 入住、玩泳池</div></li>
           <li><span class="t">18:00</span><div>步行到清邁夜市（Night Bazaar）逛街、晚餐</div></li>
         </ul>
+        <p class="soft"><strong>大象會不會太多？</strong>前一天剛看過大象，便便造紙也是大象主題，可能有點重複（夜間動物園則是長頸鹿、斑馬、老虎等，不算大象）。可替換成同在 Mae Rim、車程差不多的：<strong>蘭花蝴蝶園</strong>、<strong>詩麗吉皇后植物園</strong>，或往東的<strong>博桑紙傘村</strong>（可在包包、扇子上畫傘畫）。也可以晚上加逛<strong>烏萊週六夜市</strong>。詳見下方「其他候選」。</p>
       </article>
 
       <article class="card day">
@@ -197,21 +203,22 @@
           <li><span class="t">11:15</span><div>午餐：GINGER FARM kitchen（One Nimman，11:00 開門）</div></li>
           <li><span class="t">12:45</span><div class="car">🚐 往清邁夜間動物園（約 25–30 分鐘）· <strong>車上小睡</strong></div></li>
           <li><span class="t">13:30</span><div>Day Safari 遊園車（下午場，兩區合計約 1 小時）＋步行區<p class="meta">班次以現場公告為準。</p></div></li>
-          <li><span class="t">16:30</span><div class="car">🚐 回 Meliá（約 30 分鐘）</div></li>
+          <li><span class="t">16:30</span><div class="car">🚐 回 Meliá（約 30 分鐘）<p class="meta">想多排一點：皇家花園 Royal Park Rajapruek 就在動物園旁，12 月花季很漂亮，有遊園車（開到 18:00）。</p></div></li>
           <li><span class="t">18:00</span><div>晚餐：飯店附近。若還有體力，可去古城週日夜市（人潮很多，孩子要牽好）</div></li>
         </ul>
       </article>
 
       <article class="card day">
-        <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>瓦洛洛市場、濱河散步；四人回台</h3><span class="badge pending">四人航班待補</span></div>
-        <p class="area">濱河區｜三人改住 Maladee Rendezvous</p>
+        <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>四人回台；瓦洛洛市場、濱河散步</h3><span class="badge">四人搭 CI852</span></div>
+        <p class="area">濱河區｜爸媽＋姊姊（下稱三人）改住 Maladee Rendezvous</p>
         <ul class="timeline">
-          <li><span class="t">09:00</span><div>瓦洛洛市場 Warorot：買零食、乾貨伴手禮（離 Meliá 約 1 公里）</div></li>
-          <li><span class="t">10:30</span><div>濱河（Ping River）散步、咖啡</div></li>
-          <li><span class="t">11:30</span><div>回飯店整理，12:00 前退房</div></li>
-          <li><span class="t">四人</span><div class="car">🚐 依航班去機場（約 15–20 分鐘）</div></li>
-          <li><span class="t">三人</span><div>行李寄放 Maladee（同一條路）→ 午餐、休息 → 15:00 入住</div></li>
-          <li><span class="t">三人 16:00</span><div>泰式按摩或飯店泳池</div></li>
+          <li><span class="t">07:30</span><div>飯店早餐、大家道別</div></li>
+          <li><span class="t">四人 08:45</span><div class="car">🚐 Meliá 退房 → 機場（約 15–20 分鐘）</div></li>
+          <li><span class="t">四人 11:25</span><div>華航 CI852 清邁起飛 → 15:50 抵達桃園 T1</div></li>
+          <li><span class="t">三人 09:30</span><div>瓦洛洛市場 Warorot：買零食、乾貨伴手禮（離 Meliá 約 1 公里）</div></li>
+          <li><span class="t">三人 10:45</span><div>濱河（Ping River）散步、咖啡</div></li>
+          <li><span class="t">三人 11:30</span><div>回 Meliá 12:00 前退房 → 行李寄放 Maladee（同一條路）→ 午餐、休息 → 15:00 入住</div></li>
+          <li><span class="t">三人 16:00</span><div>泰式按摩（夜市旁 Let's Relax 很近）或飯店泳池</div></li>
           <li><span class="t">三人 18:00</span><div>步行到夜市晚餐</div></li>
         </ul>
       </article>
@@ -233,14 +240,14 @@
       <h2 id="overview-title">航班與住宿</h2>
       <div class="grid3">
         <article class="card">
-          <h3>去程｜12/17（四）七人</h3>
+          <h3>去程｜12/17（四）</h3>
           <p class="flight">星宇 JX751 · 經濟艙</p>
           <p>13:05 桃園 T2 → 16:00 清邁<br><span class="meta">飛行約 3 小時 55 分</span></p>
         </article>
         <article class="card">
           <h3>回程｜12/21（一）一家四口</h3>
-          <p>航班：<span class="blank" aria-label="待補"></span></p>
-          <p>時間：<span class="blank" aria-label="待補"></span></p>
+          <p class="flight">華航 CI852</p>
+          <p>11:25 清邁 → 15:50 桃園 T1<br><span class="meta">建議 09:00 前離開飯店</span></p>
         </article>
         <article class="card">
           <h3>回程｜12/22（二）爸媽＋姊姊</h3>
@@ -252,7 +259,7 @@
         <article class="card photo">
           <img src="images/hotel-narinthra.jpg" alt="Narinthra Heritage 中庭泳池" loading="lazy">
           <div class="body">
-            <p><span class="badge">12/17–12/19 · 2 晚 · 七人</span></p>
+            <p><span class="badge">12/17–12/19 · 2 晚</span></p>
             <h3>Narinthra Heritage</h3>
             <p>古城內蘭納風精品旅館，塔佩門旁，有泳池。</p>
             <p class="meta">3 Ratchadamnoen Rd Soi 4, Phra Singh</p>
@@ -262,7 +269,7 @@
         <article class="card photo">
           <img src="images/hotel-melia.jpg" alt="Meliá Chiang Mai 大廳" loading="lazy">
           <div class="body">
-            <p><span class="badge">12/19–12/21 · 2 晚 · 七人</span></p>
+            <p><span class="badge">12/19–12/21 · 2 晚</span></p>
             <h3>Meliá Chiang Mai</h3>
             <p>濱河高樓飯店，步行就到夜市；有泳池、頂樓酒吧。入住 15:00／退房 12:00。</p>
             <p class="meta">46, 48 Charoenprathet Rd, Chang Khlan</p>
@@ -300,7 +307,7 @@
         <article class="card">
           <p><span class="badge">接送機</span></p>
           <h3>機場 ↔ 飯店</h3>
-          <p>機場離市區很近（約 15–20 分鐘）。12/17 七人＋行李建議提前預約廂型車；可詢問 Narinthra 是否提供接機。</p>
+          <p>機場離市區很近（約 15–20 分鐘）。12/17 全家＋行李建議提前預約廂型車；可詢問 Narinthra 是否提供接機。</p>
         </article>
         <article class="card">
           <p><span class="badge pending">孩子安全座椅</span></p>
@@ -384,6 +391,100 @@
             <div class="links"><a href="https://maps.app.goo.gl/EMyaaQrNVaRYfMz17">地圖</a></div>
           </div>
         </article>
+
+      <h3 id="ideas" style="margin-top:2rem">其他候選景點 <span class="badge secondary">可挑選替換</span></h3>
+      <p class="meta">這些還沒排進行程，地圖上選「其他景點」就能看到位置，大家可以一起挑。</p>
+      <div class="grid">
+        <article class="card photo">
+          <img src="images/doi-suthep.jpg" alt="素帖山雙龍寺金色佛塔" loading="lazy">
+          <div class="body">
+            <h3>素帖山雙龍寺 Wat Phra That Doi Suthep</h3>
+            <p>清邁最有名的山頂寺廟，金色佛塔、可俯瞰清邁市區。306 階龍形樓梯，也可以搭纜車上去（孩子和長輩比較輕鬆）。</p>
+            <p class="meta">單程約 40–45 分鐘山路車程（適合午睡時段）。外國人門票約 30 泰銖、纜車約 20 泰銖。需遮肩過膝。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wat+Phra+That+Doi+Suthep">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/royal-park-rajapruek.jpg" alt="皇家花園 Royal Park Rajapruek 花海" loading="lazy">
+          <div class="body">
+            <h3>皇家花園 Royal Park Rajapruek</h3>
+            <p>佔地很大的花園，12 月正好是花季，有泰式宮殿、各國庭園，可搭遊園車。就在夜間動物園旁邊，可以和 D4 排在一起。</p>
+            <p class="meta">每日 08:00–18:00（17:00 停止入場）。外國人成人 200、身高 100–140 公分 150 泰銖，100 公分以下免費。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Park+Rajapruek">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/chiang-mai-zoo.jpg" alt="清邁動物園裡的鶴鴕" loading="lazy">
+          <div class="body">
+            <h3>清邁動物園 Chiang Mai Zoo</h3>
+            <p>在素帖山腳、離尼曼很近，白天的動物園，園區大、有遊園車；另有水族館（另購票）。可以和素帖山排同一天。</p>
+            <p class="meta">尼曼出發約 10 分鐘。開放時間與票價以現場公告為準。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chiang+Mai+Zoo">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/wat-umong.jpg" alt="悟孟寺的隧道入口" loading="lazy">
+          <div class="body">
+            <h3>悟孟寺 Wat Umong</h3>
+            <p>森林裡的古老隧道寺廟，安靜、涼爽，有池塘可以餵魚、樹上掛滿格言牌，步調很慢、適合長輩。</p>
+            <p class="meta">離尼曼約 10–15 分鐘車程。可順遊附近的 Baan Kang Wat。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wat+Umong+Chiang+Mai">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/baan-kang-wat.jpg" alt="Baan Kang Wat 藝術村裡的書店" loading="lazy">
+          <div class="body">
+            <h3>Baan Kang Wat 藝術村</h3>
+            <p>小小的手作藝術村，陶藝、布包、咖啡店、書店散落在綠地裡，孩子可以跑跑，大人逛小店。</p>
+            <p class="meta">在悟孟寺旁邊，兩個排一起約 2–3 小時。多數店家週一休，出發前再確認。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baan+Kang+Wat+Chiang+Mai">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/bo-sang.jpg" alt="博桑村色彩繽紛的紙傘" loading="lazy">
+          <div class="body">
+            <h3>博桑紙傘村 Bo Sang</h3>
+            <p>清邁傳統紙傘的產地，看師傅做傘，還可以請畫師在包包、扇子、手機殼上畫圖，孩子會很喜歡。</p>
+            <p class="meta">城東約 30 分鐘車程。可以和山甘烹（San Kamphaeng）手工藝街排一起。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bo+Sang+Umbrella+Making+Centre">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/botanic-garden.jpg" alt="詩麗吉皇后植物園的樹冠步道" loading="lazy">
+          <div class="body">
+            <h3>詩麗吉皇后植物園 Queen Sirikit Botanic Garden</h3>
+            <p>在山裡的大型植物園，有溫室和高空樹冠步道（Canopy Walkway），空氣好、適合走走。</p>
+            <p class="meta">在 Mae Rim，從市區約 40–45 分鐘，和便便造紙公園同方向。園區大、坡多，建議開車進園。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Queen+Sirikit+Botanic+Garden">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/orchid-farm.jpg" alt="蘭花園裡的蘭花" loading="lazy">
+          <div class="body">
+            <h3>蘭花蝴蝶園 Bai Orchid & Butterfly Farm</h3>
+            <p>滿滿的蘭花和蝴蝶網室，規模小、一小時就能逛完，適合長輩拍照。</p>
+            <p class="meta">在 Mae Rim，離便便造紙公園約 5 分鐘，可以直接替換或接著排。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bai+Orchid+and+Butterfly+Farm">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/huay-tung-tao.jpg" alt="輝東濤湖與山景" loading="lazy">
+          <div class="body">
+            <h3>輝東濤湖 Huay Tung Tao</h3>
+            <p>山腳下的湖，湖邊有一排竹棚，可以點泰式料理坐在竹棚裡吃，看山看湖，悠閒的半天。</p>
+            <p class="meta">市區約 30 分鐘。竹棚和餐點現場點。湖邊要牽好孩子。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Huay+Tung+Tao+Lake">地圖</a></div>
+          </div>
+        </article>
+        <article class="card photo">
+          <img src="images/wualai.jpg" alt="烏萊路週六夜市" loading="lazy">
+          <div class="body">
+            <h3>烏萊週六夜市 Wualai Walking Street</h3>
+            <p>只有週六晚上的步行街市集，比週日夜市小一點、好逛，路邊小吃很多。剛好 12/19（六）晚上可以去。</p>
+            <p class="meta">約 17:00 開始。在古城南邊，從 Meliá 叫車約 10 分鐘。人多記得牽好孩子。</p>
+            <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wualai+Walking+Street">地圖</a></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -411,7 +512,143 @@
           <p class="meta">尼曼路 7 巷</p>
         </article>
       </div>
+      <h3 style="margin-top:1.6rem">更多餐廳</h3>
+      <div class="grid3">
+        <article class="card">
+          <p><span class="badge secondary">古城</span></p>
+          <h3>Huen Phen</h3>
+          <p>老字號北泰料理，北泰咖哩、清邁香腸、各種小菜適合大家分著吃，也有不辣的菜。</p>
+          <p class="meta">每日 08:30–16:30、17:00–22:00 · 約 100–250 泰銖／人</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Huen+Phen+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">古城北門</span></p>
+          <h3>Khao Soi Khun Yai</h3>
+          <p>在地人的咖哩麵小店，雞腿咖哩麵很有名，只開中午。</p>
+          <p class="meta">週一–六 10:00–14:00，週日休，賣完就收 · 約 40–60 泰銖／碗</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Khao+Soi+Khun+Yai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">近尼曼</span></p>
+          <h3>Khao Soi Mae Sai</h3>
+          <p>2026 米其林必比登推薦的咖哩麵；湯偏辣，孩子先試一點。</p>
+          <p class="meta">週一–六 08:00–16:00，週日休 · 約 55–90 泰銖／碗</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Khao+Soi+Mae+Sai+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">尼曼</span></p>
+          <h3>Kuakai Nimman</h3>
+          <p>招牌是雞肉炒河粉加蛋（Kua Kai），鍋氣香、不辣，老少都能吃。鐵盤很燙，小心孩子的手。</p>
+          <p class="meta">每日約 09:00–20:30 · 約 100–200 泰銖／人</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kuakai+Nimman">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">濱河 Pa Tan</span></p>
+          <h3>Huan Soontaree</h3>
+          <p>2026 米其林必比登，北泰料理、空間大，適合一大家子聚餐；晚上有現場音樂。</p>
+          <p class="meta">週一–六 16:30–23:00，<strong>週日休</strong> · 建議訂位</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Huan+Soontaree+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">濱河、夜市對岸</span></p>
+          <h3>The Good View</h3>
+          <p>河景餐廳、菜單選擇非常多，大桌好點菜；早點去比較不吵。</p>
+          <p class="meta">每日約 17:00–01:00 · 約 300–600 泰銖／人 · 建議訂位</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Good+View+Chiang+Mai">地圖</a></div>
+        </article>
+      </div>
+      <h3 style="margin-top:1.6rem">咖啡廳</h3>
+      <div class="grid">
+        <article class="card">
+          <p><span class="badge secondary">古城</span></p>
+          <h3>Fern Forest Cafe</h3>
+          <p>被蕨類植物包圍的庭園咖啡，蛋糕和早午餐都有，走累了很適合坐下來。</p>
+          <p class="meta">每日約 08:00–20:00 · 熱門時段要等位</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fern+Forest+Cafe+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">古城北</span></p>
+          <h3>Early Owls</h3>
+          <p>木屋、草地和小池塘，孩子有地方看看走走；靠近水邊要陪著。</p>
+          <p class="meta">約 09:00–18:30，週三休</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Early+Owls+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">Mae Rim</span></p>
+          <h3>Fleur Cafe & Eatery</h3>
+          <p>玫瑰花園咖啡廳，可以在 12/19 去 Mae Rim 時順路吃午餐。</p>
+          <p class="meta">每日 09:00–18:00 · 約 200–400 泰銖／人</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fleur+Cafe+and+Eatery+Mae+Rim">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">Wat Ket 河畔</span></p>
+          <h3>Forest Bake</h3>
+          <p>花園裡的烘焙咖啡店，戶外座位、蛋糕好吃；離 Meliá 不遠。記得防蚊。</p>
+          <p class="meta">約 09:00–17:00，週三休</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Forest+Bake+Chiang+Mai">地圖</a></div>
+        </article>
+      </div>
+      <h3 style="margin-top:1.6rem">甜點</h3>
+      <div class="grid3">
+        <article class="card">
+          <p><span class="badge secondary">Suthep 路</span></p>
+          <h3>Kanom Mae</h3>
+          <p>彩色椰奶湯圓、椰子冰淇淋，大家點幾碗分著吃。湯圓請切小再給孩子吃。</p>
+          <p class="meta">約 12:00–22:00</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kanom+Mae+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">尼曼 11 巷</span></p>
+          <h3>7 Senses Gelato</h3>
+          <p>義式冰淇淋，有泰奶、椰子等在地口味，每個人挑自己喜歡的。</p>
+          <p class="meta">約 12:00–22:00 · 約 100–250 泰銖／人</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=7+Senses+Gelato+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">Wat Ket 河畔</span></p>
+          <h3>Wanlamun Rim Nam</h3>
+          <p>河畔的泰式下午茶，一套多款精緻小點心，可以坐著慢慢吃。</p>
+          <p class="meta">甜點供應時段出發前確認</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wanlamun+Rim+Nam+Chiang+Mai">地圖</a></div>
+        </article>
+      </div>
+      <p class="meta" style="margin-top:.8rem">營業時間、休息日常會變動，出發前請再確認；河畔餐廳建議先訂位並告知有小孩。</p>
       <p class="soft" style="margin-top:1rem">點餐小技巧：<strong>“Mai phet” / “No spicy, please.”</strong>（不要辣）。孩子的餐點可以點炒飯、烤雞、蛋包飯（Khai Jiao）等通常不辣的料理。</p>
+    </section>
+
+    <section id="massage" aria-labelledby="massage-title">
+      <h2 id="massage-title">按摩</h2>
+      <p class="meta">泰式按摩力道較強，長輩可以先選腳底按摩或請師傅輕一點（“Bao bao”＝輕一點）。孩子能不能一起按要直接問店家。</p>
+      <div class="grid">
+        <article class="card">
+          <p><span class="badge secondary">古城</span></p>
+          <h3>Lila Thai Massage</h3>
+          <p>由更生女性經營的連鎖按摩店，價格親切、手法穩定；長輩可以選腳底按摩。</p>
+          <p class="meta">每日約 10:00–22:00 · 泰式 60 分約 400 泰銖 · 多人建議預約</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lila+Thai+Massage+Ratchadamnoen">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">古城</span></p>
+          <h3>Fah Lanna Spa</h3>
+          <p>花園式 SPA，環境漂亮、服務好，適合想好好放鬆的時候。</p>
+          <p class="meta">每日 12:00–21:00 · 泰式 60 分約 800、足部 60 分約 900 泰銖 · 建議預約</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fah+Lanna+Spa+Old+City">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">夜市</span></p>
+          <h3>Let's Relax Pavilion</h3>
+          <p>連鎖 SPA，就在夜市旁、離 Meliá／Maladee 很近，逛完夜市可以直接按腳。</p>
+          <p class="meta">每日 10:00–24:00 · 足部 45 分約 650 泰銖 · 建議預約</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Let's+Relax+Pavilion+Chiang+Mai">地圖</a></div>
+        </article>
+        <article class="card">
+          <p><span class="badge secondary">古城帕辛寺旁</span></p>
+          <h3>Oasis Spa Lanna</h3>
+          <p>高級 SPA、環境安靜，適合 12/22 爸媽和姊姊逛完帕辛寺後去。</p>
+          <p class="meta">約 10:00–22:00 · 療程約 1,300 泰銖起 · 建議預約</p>
+          <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Oasis+Spa+Lanna+Chiang+Mai">地圖</a></div>
+        </article>
+      </div>
     </section>
 
     <section id="tips" aria-labelledby="tips-title">
@@ -452,13 +689,13 @@
   <footer>
     <div class="wrap">
       <p>更新：2026/11/27。營業時間、票價以官方最新公告為準。</p>
-      <p>照片：飯店圖片取自家人整理的住宿資料；帕辛寺 Stefan Fussan（CC BY-SA 3.0）、塔佩門 Chainwit.（CC BY 4.0）、大象自然公園 Nina R（CC BY 2.0）、瓦洛洛市場 Department of Tourism Thailand: LannaPhoto（CC BY-SA 3.0）、大象便便紙 Colin and Sarah Northway（CC BY 2.0）、夜間動物園 KungDekZa（CC BY-SA 3.0），來自 Wikimedia Commons；Happy Elephant Home THEfunkyman（CC BY-NC-ND 2.0）、Jing Jai bwaters23（CC BY-NC-SA 2.0）、椰子攤 bwaters23（CC BY-NC-SA 2.0），來自 Flickr。地圖 © Esri、OpenStreetMap contributors。</p>
+      <p>照片：飯店圖片取自家人整理的住宿資料；帕辛寺 Stefan Fussan（CC BY-SA 3.0）、塔佩門 Chainwit.（CC BY 4.0）、大象自然公園 Nina R（CC BY 2.0）、瓦洛洛市場 Department of Tourism Thailand: LannaPhoto（CC BY-SA 3.0）、大象便便紙 Colin and Sarah Northway（CC BY 2.0）、夜間動物園 KungDekZa（CC BY-SA 3.0）、素帖山 Philip Nalangan（CC BY 4.0）、清邁動物園 Nedian91（CC BY 4.0）、悟孟寺 Christophe95（CC BY-SA 4.0）、博桑紙傘 Grossbildjaeger（CC BY-SA 3.0）、植物園 Supanut Arunoprayote（CC BY 4.0）、蘭花 ekeidar（CC BY-SA 3.0）、烏萊夜市 chootrong（CC BY 3.0），來自 Wikimedia Commons；Happy Elephant Home THEfunkyman（CC BY-NC-ND 2.0）、Jing Jai bwaters23（CC BY-NC-SA 2.0）、椰子攤 bwaters23（CC BY-NC-SA 2.0）、皇家花園 IainCameron（CC BY 2.0）、Baan Kang Wat Aleah Phils（CC BY-NC 2.0）、輝東濤湖 cobismith（CC BY-NC-SA 2.0），來自 Flickr。地圖 © Esri、OpenStreetMap contributors。</p>
     </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5' };
+    const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5', idea:'#5f7f8f', cafe:'#8a5a3c', massage:'#2f8f8a' };
     const PLACES = [
       { n:'Narinthra Heritage（住 12/17–19）', t:'hotel', p:[18.7872,98.9914], d:[1,2,3] },
       { n:'Meliá Chiang Mai（住 12/19–21）', t:'hotel', p:[18.78548,99.00284], d:[3,4,5] },
@@ -466,7 +703,7 @@
       { n:'清邁機場 CNX', t:'airport', p:[18.7668,98.9649], d:[1,5,6] },
       { n:'塔佩門', t:'sight', p:[18.7877413,98.993369], d:[1], u:'https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7' },
       { n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], d:[2], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
-      { n:'大象自然公園（備選）', t:'sight', p:[19.2144077,98.8589575], d:[], u:'https://maps.app.goo.gl/jnsiifPsk8AR4PPX7' },
+      { n:'大象自然公園（備選）', t:'sight', p:[19.2144077,98.8589575], d:[], g:'other', u:'https://maps.app.goo.gl/jnsiifPsk8AR4PPX7' },
       { n:'契迪龍寺', t:'sight', p:[18.7869,98.9867], d:[2] },
       { n:'Huen Muan Jai', t:'food', p:[18.7998203,98.9754726], d:[2] },
       { n:'Jing Jai 週末市集', t:'market', p:[18.8059844,98.9956547], d:[3], u:'https://maps.app.goo.gl/XUVFMTw29j9wHf7J6' },
@@ -477,7 +714,34 @@
       { n:'清邁夜間動物園', t:'sight', p:[18.7423503,98.9173241], d:[4], u:'https://maps.app.goo.gl/RQ6puTpuwM9KKuzc7' },
       { n:'瓦洛洛市場', t:'market', p:[18.7898494,99.0009964], d:[5], u:'https://maps.app.goo.gl/EMyaaQrNVaRYfMz17' },
       { n:'帕辛寺', t:'sight', p:[18.7885,98.9822], d:[6] },
-      { n:'Khao Soi Nimman（備選）', t:'food', p:[18.7979705,98.9692785], d:[] }
+      { n:'Khao Soi Nimman', t:'food', p:[18.7979705,98.9692785], d:[], g:'eat' },
+      { n:'素帖山雙龍寺', t:'idea', p:[18.8050094,98.9221843], d:[], g:'other' },
+      { n:'皇家花園 Rajapruek', t:'idea', p:[18.7510347,98.9229109], d:[], g:'other' },
+      { n:'清邁動物園', t:'idea', p:[18.8094372,98.9481051], d:[], g:'other' },
+      { n:'悟孟寺', t:'idea', p:[18.7831026,98.9525787], d:[], g:'other' },
+      { n:'Baan Kang Wat 藝術村', t:'idea', p:[18.7767499,98.9482643], d:[], g:'other' },
+      { n:'博桑紙傘村', t:'idea', p:[18.7672525,99.0766220], d:[], g:'other' },
+      { n:'詩麗吉皇后植物園', t:'idea', p:[18.8986857,98.8605412], d:[], g:'other' },
+      { n:'蘭花蝴蝶園', t:'idea', p:[18.9194505,98.9342216], d:[], g:'other' },
+      { n:'輝東濤湖', t:'idea', p:[18.8678907,98.9401037], d:[], g:'other' },
+      { n:'烏萊週六夜市', t:'idea', p:[18.7809054,98.9878863], d:[], g:'other' },
+      { n:'Huen Phen', t:'food', p:[18.7858,98.9852], d:[], g:'eat' },
+      { n:'Khao Soi Khun Yai', t:'food', p:[18.7953,98.9833], d:[], g:'eat' },
+      { n:'Khao Soi Mae Sai', t:'food', p:[18.7998,98.9752], d:[], g:'eat' },
+      { n:'Kuakai Nimman', t:'food', p:[18.7942,98.9693], d:[], g:'eat' },
+      { n:'Huan Soontaree', t:'food', p:[18.8308,98.9943], d:[], g:'eat' },
+      { n:'The Good View', t:'food', p:[18.7903,99.0037], d:[], g:'eat' },
+      { n:'Fern Forest Cafe', t:'cafe', p:[18.7934,98.9820], d:[], g:'eat' },
+      { n:'Early Owls', t:'cafe', p:[18.8057,98.9889], d:[], g:'eat' },
+      { n:'Fleur Cafe & Eatery', t:'cafe', p:[18.9069,98.9068], d:[], g:'eat' },
+      { n:'Forest Bake', t:'cafe', p:[18.7924,99.0051], d:[], g:'eat' },
+      { n:'Kanom Mae 椰奶湯圓', t:'cafe', p:[18.7919,98.9579], d:[], g:'eat' },
+      { n:'7 Senses Gelato', t:'cafe', p:[18.7969,98.9696], d:[], g:'eat' },
+      { n:'Wanlamun Rim Nam 下午茶', t:'cafe', p:[18.7910,99.0030], d:[], g:'eat' },
+      { n:'Lila Thai Massage', t:'massage', p:[18.7877,98.9924], d:[], g:'eat' },
+      { n:'Fah Lanna Spa', t:'massage', p:[18.7930,98.9860], d:[], g:'eat' },
+      { n:"Let's Relax Pavilion", t:'massage', p:[18.7826,99.0006], d:[], g:'eat' },
+      { n:'Oasis Spa Lanna', t:'massage', p:[18.7874,98.9820], d:[], g:'eat' }
     ];
     const navUrl = x => x.u || `https://www.google.com/maps/search/?api=1&query=${x.p[0]},${x.p[1]}`;
     const list = document.getElementById('place-list');
@@ -501,7 +765,7 @@
         const { x, i } = it;
         const icon = L.divIcon({ className:'', iconSize:[30,30], iconAnchor:[15,30], popupAnchor:[0,-28],
           html:`<div class="pin" style="background:${COLORS[x.t]}"><b>${i + 1}</b></div>` });
-        const days = x.d.length ? x.d.map(d => `D${d}`).join('、') : '備選';
+        const days = x.d.length ? x.d.map(d => `D${d}`).join('、') : (x.g === 'eat' ? '吃喝・按摩' : '候選');
         it.m = L.marker(x.p, { icon, title:x.n }).addTo(map)
           .bindPopup(`<strong>${x.n}</strong><br>${days}<br><a href="${navUrl(x)}" target="_blank" rel="noopener">開 Google 地圖</a>`);
         it.b.addEventListener('click', () => {
@@ -511,7 +775,7 @@
         });
       });
       const show = day => {
-        const active = items.filter(it => day === 'all' || it.x.d.includes(Number(day)));
+        const active = items.filter(it => day === 'all' || (isNaN(day) ? it.x.g === day : it.x.d.includes(Number(day))));
         items.forEach(it => {
           const on = active.includes(it);
           it.m.setOpacity(on ? 1 : 0.25);
