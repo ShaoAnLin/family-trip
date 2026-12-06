@@ -48,6 +48,9 @@
     .day { margin-bottom:1rem; }
     .day-head { display:flex; flex-wrap:wrap; gap:.5rem .7rem; align-items:baseline; margin-bottom:.6rem; }
     .day-head h3 { margin:0; }
+    .day-links { margin:.3rem 0 .7rem; }
+    .day-jumps { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem; }
+    .day-jumps a { padding:.4rem .7rem; border:1px solid var(--line); border-radius:999px; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
     .day-date { color:var(--green); font-weight:750; }
     .area { color:var(--muted); font-size:.9rem; margin-bottom:.4rem; }
     .timeline { list-style:none; padding:0; margin:0; }
@@ -146,6 +149,7 @@
         <span style="--c:#5f7f8f">候選景點</span>
         <span style="--c:#8a5a3c">咖啡・甜點</span>
         <span style="--c:#2f8f8a">按摩</span>
+        <span style="--c:#a34c72">泰服店</span>
       </div>
       <p class="meta">點地圖上的標記可以看名稱並開 Google 地圖導航。大象園在城北約 1 小時車程、D5 清萊更遠，所以「全部」看起來會比較遠；可按日期查看各天路線。下方清單依天數編號（D1-1 = 第 1 天第 1 站），地圖上的編號相同；分流行程和餐廳選項不代表全部都要去。「景／食／按」是其他候選。</p>
       <div class="place-groups" id="place-list"></div>
@@ -153,9 +157,18 @@
 
     <section id="days" aria-labelledby="days-title">
       <h2 id="days-title">每日行程</h2>
+      <nav class="day-jumps" aria-label="跳到每日行程">
+        <a href="#day-1">12/17 · D1</a>
+        <a href="#day-2">12/18 · D2</a>
+        <a href="#day-3">12/19 · D3</a>
+        <a href="#day-4">12/20 · D4</a>
+        <a href="#day-5">12/21 · D5</a>
+        <a href="#day-6">12/22 · D6</a>
+      </nav>
 
-      <article class="card day">
+      <article class="card day" id="day-1">
         <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁、古城散步</h3></div>
+        <div class="links day-links"><a href="?day=1#map-section">地圖看 D1 地點</a></div>
         <p class="area">古城｜住 Narinthra Heritage</p>
         <ul class="timeline">
           <li><span class="t">13:05</span><div>JX751 桃園 T2 起飛</div></li>
@@ -167,8 +180,9 @@
         </ul>
       </article>
 
-      <article class="card day">
+      <article class="card day" id="day-2">
         <div class="day-head"><span class="day-date">12/18（五）· D2</span><h3>大象園／古城悠遊＋全家泰服拍照</h3><span class="badge pending">大象園需預約</span></div>
+        <div class="links day-links"><a href="?day=2#map-section">地圖看 D2 地點</a></div>
         <p class="area">上午分流：Mae Taeng 大象園／爸媽和姊姊逛古城 → 下午古城租泰服、拍照</p>
         <ul class="timeline">
           <li><span class="t">07:00</span><div class="car">🚐 <strong>大象組</strong>：提早吃早餐或請飯店準備早餐盒；Happy Elephant Home 約 07:00–07:30 接送，車程約 1 小時。</div></li>
@@ -176,15 +190,16 @@
           <li><span class="t">09:30</span><div><strong>爸媽＋姊姊</strong>：飯店早餐後出門，逛古城與清曼寺 Wat Chiang Man，看看古城最古老的寺廟與象形佛塔；想換個選擇，也可改去 Baan Kang Wat 藝術村逛手作小店。進寺廟需遮肩、過膝。</div></li>
           <li><span class="t">11:45</span><div><strong>爸媽＋姊姊午餐</strong>：回古城吃午餐，選 <a href="https://www.google.com/maps/search/?api=1&amp;query=Kiat+O+Cha+Chiang+Mai">Kiat O Cha</a> 海南雞飯，或 <a href="https://www.google.com/maps/search/?api=1&amp;query=Huen+Phen+Chiang+Mai">Huen Phen</a> 北泰料理；若選藝術村，預留叫車回古城的時間。</div></li>
           <li><span class="t">12:00</span><div><strong>大象組</strong>：園區午餐已含；約 12:30 回程，車程約 1 小時，孩子想睡可在車上小睡。</div></li>
-          <li><span class="t">14:00</span><div>全家預計在古城泰服租借店集合，先預留一小時挑衣、換裝；大象組回程可能延誤，請先和店家預約並確認能否彈性延後。</div></li>
+          <li><span class="t">14:00</span><div>全家在 <a href="https://www.google.com/maps/search/?api=1&amp;query=Baan+Orjao+Thai+National+Costume+Rental+Chiang+Mai">Baan Orjao 泰服租借店</a> 集合，先預留一小時挑衣、換裝；大象組回程可能延誤，請先和店家預約並確認能否彈性延後。<p class="meta"><a href="https://www.facebook.com/baanorjao">店家 Facebook</a> · 地址：1 Rachamankha Rd, Phra Sing；出發前確認七人尺寸與營業時間。</p></div></li>
           <li><span class="t">15:00–17:30</span><div>以穿泰服拍照為主，不另安排契迪龍寺 Wat Chedi Luang 的正式參觀；可在寺周邊取景，時間足夠再加帕陶寺 Wat Phan Tao 或塔佩門。若入寺拍攝，遵守寺院著裝與拍攝規定，並留意開放時間。</div></li>
           <li><span class="t">18:30</span><div>晚餐二選一：<a href="https://www.google.com/maps/search/?api=1&amp;query=Huen+Muan+Jai+Chiang+Mai">Huen Muan Jai</a> 北泰料理，或古城的 <a href="https://www.google.com/maps/search/?api=1&amp;query=Huen+Phen+Chiang+Mai">Huen Phen</a>；都可多人分食。</div></li>
         </ul>
-        <p class="soft">泰服建議預約古城租借店，確認七人尺寸、換裝所需時間及拍照景點入場規定；可參考 <a href="https://sabaithaidressing.com/">Sabai Thai Dressing</a>。要帶：毛巾、拖鞋、防蚊液、防曬、孩子的替換衣物。備選：大象自然公園（就在隔壁約 1 公里，時間差不多）。</p>
+        <p class="soft">已挑選古城的 <a href="https://www.google.com/maps/search/?api=1&amp;query=Baan+Orjao+Thai+National+Costume+Rental+Chiang+Mai">Baan Orjao</a>，距契迪龍寺一帶近，適合接續下午拍照；建議預約並確認七人尺寸、換裝時間及拍照景點規定。<a href="https://www.cmhy.city/en/place/37464-Baan-Orjao-chutThaiRent">店家資訊</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Baan+Orjao+Thai+National+Costume+Rental+Chiang+Mai">地圖</a>。要帶：毛巾、拖鞋、防蚊液、防曬、孩子的替換衣物。備選：大象自然公園（就在隔壁約 1 公里，時間差不多）。</p>
       </article>
 
-      <article class="card day">
+      <article class="card day" id="day-3">
         <div class="day-head"><span class="day-date">12/19（六）· D3</span><h3>週末市集慢逛＋瓦洛洛＋康托克晚餐秀，換飯店</h3><span class="badge pending">晚餐秀需預約</span></div>
+        <div class="links day-links"><a href="?day=3#map-section">地圖看 D3 地點</a></div>
         <p class="area">古城 → Jing Jai → 瓦洛洛 → 夜市區 → 烏萊路｜住 Meliá Chiang Mai</p>
         <ul class="timeline">
           <li><span class="t">08:00</span><div>約 08:00–08:30 起床、飯店早餐；行李可前一晚先整理好</div></li>
@@ -199,8 +214,9 @@
         <p class="soft">晚餐秀需預訂；<a href="https://www.klook.com/zh-TW/activity/1180-khantoke-dinner-cultural-show-chiang-mai/">活動頁</a>、<a href="https://oldchiangmai.com/restaurant-reservations/">場地時刻</a>。訂位時確認 12/19 場次、接送選項及是否有一般桌椅座位；若不看秀，改選 <a href="https://www.google.com/maps/search/?api=1&amp;query=Ekachan+Chiang+Mai">Ekachan</a> 或 <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Good+View+Chiang+Mai">The Good View</a> 晚餐。</p>
       </article>
 
-      <article class="card day">
+      <article class="card day" id="day-4">
         <div class="day-head"><span class="day-date">12/20（日）· D4</span><h3>椰林市集＋河東午餐＋夜間動物園待到傍晚</h3><span class="badge pending">建議包車</span></div>
+        <div class="links day-links"><a href="?day=4#map-section">地圖看 D4 地點</a></div>
         <p class="area">東北 Fa Ham → Ping 河東側午餐 → 西南動物園</p>
         <ul class="timeline">
           <li><span class="t">08:00</span><div>約 08:00–08:30 起床、飯店早餐</div></li>
@@ -217,8 +233,9 @@
         </ul>
       </article>
 
-      <article class="card day">
+      <article class="card day" id="day-5">
         <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>四人回台；爸媽＋姊姊清萊一日遊</h3><span class="badge">四人搭 CI852</span></div>
+        <div class="links day-links"><a href="?day=5#map-section">地圖看 D5 地點</a></div>
         <p class="area">清邁 → 清萊白廟、藍廟、長頸族村 → 清邁｜爸媽＋姊姊改住 Maladee Rendezvous</p>
         <ul class="timeline">
           <li><span class="t">05:30</span><div><strong>爸媽＋姊姊</strong>：提早辦理退房，隨身帶一日用品；前一晚先和 Meliá、Maladee 確認行李能否寄存或代送至新飯店。</div></li>
@@ -234,8 +251,9 @@
         </ul>
       </article>
 
-      <article class="card day">
+      <article class="card day" id="day-6">
         <div class="day-head"><span class="day-date">12/22（二）· D6</span><h3>帕辛寺、回台</h3><span class="badge">爸媽＋姊姊</span></div>
+        <div class="links day-links"><a href="?day=6#map-section">地圖看 D6 地點</a></div>
         <p class="area">古城 → 機場</p>
         <ul class="timeline">
           <li><span class="t">08:00</span><div>約 08:00–08:30 起床、飯店早餐</div></li>
@@ -806,7 +824,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5', idea:'#5f7f8f', cafe:'#8a5a3c', massage:'#2f8f8a' };
+    const COLORS = { hotel:'#245b4e', sight:'#c0702a', market:'#7a4fa0', food:'#b8434b', airport:'#4a6fa5', idea:'#5f7f8f', cafe:'#8a5a3c', massage:'#2f8f8a', shop:'#a34c72' };
     // Places used in the daily itinerary (can appear on several days)
     const PL = {
       narinthra:{ n:'Narinthra Heritage（住 12/17–19）', t:'hotel', p:[18.7872,98.9914] },
@@ -817,6 +835,7 @@
       heh:{ n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
       chiangman:{ n:'清曼寺（爸媽＋姊姊上午）', t:'sight', p:[18.79379,98.98939], u:'https://www.google.com/maps/search/?api=1&query=Wat+Chiang+Man+Chiang+Mai' },
       chedi:{ n:'契迪龍寺', t:'sight', p:[18.7869,98.9867] },
+      orjao:{ n:'Baan Orjao 泰服租借店', t:'shop', p:[18.7854425,98.9906809], u:'https://www.google.com/maps/search/?api=1&query=Baan+Orjao+Thai+National+Costume+Rental+Chiang+Mai' },
       huen:{ n:'Huen Muan Jai（晚餐選項）', t:'food', p:[18.7998203,98.9754726] },
       jingjai:{ n:'Jing Jai 週末市集', t:'market', p:[18.8059844,98.9956547], u:'https://maps.app.goo.gl/XUVFMTw29j9wHf7J6' },
       khantoke:{ n:'Old Chiangmai Cultural Center 康托克晚餐秀', t:'food', p:[18.771833,98.980061], u:'https://www.google.com/maps/search/?api=1&query=Old+Chiangmai+Cultural+Center' },
@@ -833,7 +852,7 @@
     };
     const ROUTE = [
       ['12/17（四）', ['cnx','narinthra','thaphae']],
-      ['12/18（五）', ['heh','chiangman','chedi','thaphae','huen']],
+      ['12/18（五）', ['heh','chiangman','chedi','orjao','thaphae','huen']],
       ['12/19（六）', ['jingjai','warorot','melia','khantoke']],
       ['12/20（日）', ['coconut','lamduan','samsen','safari']],
       ['12/21（一）', ['melia','white','blue','longneck','maladee']],
@@ -949,7 +968,8 @@
         document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === key)));
       };
       document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => show(b.dataset.day)));
-      show('all');
+      const requestedDay = new URLSearchParams(window.location.search).get('day');
+      show(/^[1-6]$/.test(requestedDay || '') ? requestedDay : 'all');
     } else {
       document.getElementById('map').innerHTML = '<p style="padding:1rem">地圖需要網路才能顯示，可以先點下面的地點清單開 Google 地圖。</p>';
       document.querySelector('.filters').hidden = true;
