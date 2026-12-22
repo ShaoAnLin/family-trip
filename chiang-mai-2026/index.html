@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#245b4e">
   <meta name="robots" content="noindex, nofollow">
-  <title>清邁家庭旅行｜2026.12.17–12.22</title>
+  <title>清邁家庭旅行｜2026.12.17–12.21</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root { --paper:#f7f5ef; --ink:#263d35; --muted:#5a6b63; --green:#245b4e; --line:#dce3da; --soft:#eaf1e8; --amber:#8a5a12; }
@@ -82,6 +82,7 @@
     .pg button .nm { color:var(--green); text-decoration:underline; text-underline-offset:.2em; }
     .pg button:focus-visible { outline:3px solid #a56516; }
     .lbl { flex:0 0 auto; min-width:2.7rem; text-align:center; border-radius:999px; padding:.05rem .35rem; color:#fff; background:var(--c); font-size:.78rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    #overview, #places, #food, #massage, #tips { display:none; }
     footer { border-top:1px solid var(--line); padding-block:1.5rem; color:var(--muted); font-size:.85rem; }
     @media (max-width:760px) { .grid3 { grid-template-columns:1fr; } }
     @media (max-width:640px) {
@@ -104,25 +105,19 @@
     <div class="wrap">
       <p class="eyebrow">CHIANG MAI · FAMILY TRIP</p>
       <h1>清邁，一家人的旅行</h1>
-      <p>2026 年 12 月 17 日（四）– 12 月 22 日（二）</p>
+      <p>2026 年 12 月 17 日（四）– 12 月 21 日（一）</p>
     </div>
   </header>
   <nav class="nav" aria-label="行程導覽">
     <div class="wrap">
       <a href="#map-section">地圖</a>
       <a href="#days">每日行程</a>
-      <a href="#overview">航班住宿</a>
-      <a href="#places">景點</a>
-      <a href="#food">吃什麼</a>
-      <a href="#massage">按摩</a>
-      <a href="#tips">旅行提醒</a>
     </div>
   </nav>
 
   <main id="main" class="wrap">
     <aside class="notice" aria-label="行程說明">
-      清邁是泰國北方的古城，有蘭納風格的寺廟、熱鬧市集和悠閒的咖啡館。這趟一起看看大象、逛市集、嚐北泰料理，慢慢享受一家人的旅行。
-      行程可依當天狀況調整；以下時間都是當地時間，清邁比台灣慢 1 小時。
+      清邁五日家庭行程。以下時間皆為當地時間，清邁比台灣慢 1 小時。
     </aside>
 
     <section id="map-section" aria-labelledby="map-title">
@@ -134,9 +129,6 @@
         <button type="button" data-day="3" aria-pressed="false">12/19</button>
         <button type="button" data-day="4" aria-pressed="false">12/20</button>
         <button type="button" data-day="5" aria-pressed="false">12/21</button>
-        <button type="button" data-day="6" aria-pressed="false">12/22</button>
-        <button type="button" data-day="other" aria-pressed="false">其他景點</button>
-        <button type="button" data-day="eat" aria-pressed="false">吃喝・按摩</button>
       </div>
       <div id="map" role="region" aria-label="清邁行程地圖"></div>
       <div class="legend" aria-label="圖例">
@@ -145,12 +137,9 @@
         <span style="--c:#7a4fa0">市集</span>
         <span style="--c:#b8434b">餐廳</span>
         <span style="--c:#4a6fa5">機場</span>
-        <span style="--c:#5f7f8f">候選景點</span>
-        <span style="--c:#8a5a3c">咖啡・甜點</span>
         <span style="--c:#2f8f8a">按摩</span>
-        <span style="--c:#a34c72">泰服／手作店</span>
       </div>
-      <p class="meta">點標記可開 Google 地圖導航，或按日期看各天地點。下方依天數與順序編號（D1-1 = 第 1 天第 1 站）；備選不必全去。「景／食／按」為按類別整理的地點。</p>
+      <p class="meta">只顯示這次行程安排的地點；點標記可開 Google 地圖導航。</p>
       <div class="place-groups" id="place-list"></div>
     </section>
 
@@ -162,91 +151,58 @@
         <a href="#day-3">12/19 · D3</a>
         <a href="#day-4">12/20 · D4</a>
         <a href="#day-5">12/21 · D5</a>
-        <a href="#day-6">12/22 · D6</a>
       </nav>
 
       <article class="card day" id="day-1">
-        <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁、古城散步</h3></div>
+        <div class="day-head"><span class="day-date">12/17（四）· D1</span><h3>抵達清邁</h3></div>
         <div class="links day-links"><a href="?day=1#map-section">地圖看 D1 地點</a></div>
-        <p class="area">古城｜住 Narinthra Heritage</p>
         <ul class="timeline">
-          <li><span class="t">13:05</span><div>JX751 桃園 T2 起飛</div></li>
-          <li><span class="t">16:00</span><div>抵達清邁，入境、領行李</div></li>
-          <li><span class="t">約 17:00</span><div class="car">領行李後直接叫 Grab → Narinthra Heritage（車程約 15–20 分鐘，不預約接機）。</div></li>
-          <li><span class="t">傍晚</span><div>可先在飯店泳池拍照，時間夠再走到塔佩門散步。</div></li>
-          <li><span class="t">18:30</span><div>晚餐：<a href="#food-house">The House by Ginger</a> <span class="badge">已訂位</span>，從 Narinthra Heritage <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Narinthra+Heritage+Chiang+Mai&amp;destination=The+House+by+Ginger+Chiang+Mai&amp;travelmode=walking">步行約 10 分鐘</a>。</div></li>
-          <li><span class="t">20:00</span><div>可選按摩：Lila Thai Massage，60 分鐘約 400 泰銖起。</div></li>
+          <li><span class="t">晚餐</span><div>The House by Ginger</div></li>
         </ul>
       </article>
 
       <article class="card day" id="day-2">
-        <div class="day-head"><span class="day-date">12/18（五）· D2</span><h3>上午分組，下午休息／按摩</h3><span class="badge">大象園已預約</span></div>
+        <div class="day-head"><span class="day-date">12/18（五）· D2</span><h3>大象、水中樹、廚藝教室</h3></div>
         <div class="links day-links"><a href="?day=2#map-section">地圖看 D2 地點</a></div>
-        <p class="area">大象園／泰菜廚藝／湄登近郊 → 飯店、Cheeva Spa → 河畔晚餐</p>
         <ul class="timeline">
-          <li><span class="t">07:00 起</span><div><strong>安一家：</strong><a href="#happy-elephant-home">Happy Elephant Home 大象園</a>，約 07:00–07:30 飯店接送。認識、餵食大象，園區含午餐，約 13:00–13:30 返回飯店。</div></li>
-          <li><span class="t">上午</span><div><strong>爸媽：</strong>泰菜廚藝教室，教室和場次待確認。</div></li>
-          <li><span class="t">上午</span><div><strong>姊姊：</strong>到 <a href="#mae-ngat">Mae Ngat 水庫搭船看水中樹</a>，再去 <a href="#sticky-waterfall">Bua Tong 黏黏瀑布</a>；碼頭與船班先確認。</div></li>
-          <li><span class="t">下午</span><div><strong>安：</strong>陪小朋友在飯店休息。<strong>其他人：</strong>去 <a href="#spa-cheeva">Cheeva Spa 水療中心</a>按摩，時段依大家回市區的時間安排。</div></li>
-          <li><span class="t">下午可選</span><div>逛 <a href="#chang-moi">Chang Moi 草編街</a>，或去同一帶的 <a href="#food-graph">GRAPH X</a> 喝咖啡。</div></li>
-          <li><span class="t">晚餐</span><div><a href="#food-maepen">Maepen Seafood</a>（Pa Tan 河畔店），吃烤大河蝦。</div></li>
+          <li><span class="t">上午</span><div>大象／水中樹／廚藝教室</div></li>
+          <li><span class="t">午餐</span><div>Ruyi Cafe</div></li>
+          <li><span class="t">下午</span><div>Cheeva Spa 按摩／飯店泳池</div></li>
+          <li><span class="t">晚餐</span><div>Maepen Seafood</div></li>
         </ul>
-        <p class="soft">大象園要帶：毛巾、拖鞋、防蚊液、防曬、孩子的替換衣物。</p>
       </article>
 
       <article class="card day" id="day-3">
-        <div class="day-head"><span class="day-date">12/19（六）· D3</span><h3>瓦洛洛市場 → Jing Jai → 夜間動物園</h3></div>
+        <div class="day-head"><span class="day-date">12/19（六）· D3</span><h3>市集、夜間動物園</h3></div>
         <div class="links day-links"><a href="?day=3#map-section">地圖看 D3 地點</a></div>
-        <p class="area">古城退房 → 瓦洛洛市場周邊 → Jing Jai → 夜間動物園｜換住 Meliá Chiang Mai</p>
         <ul class="timeline">
-          <li><span class="t">08:00</span><div>約 08:00–08:30 起床、飯店早餐；行李可前一晚先整理好</div></li>
-          <li><span class="t">09:00</span><div class="car">退房，先把行李送到 Meliá 寄放，再去瓦洛洛市場。</div></li>
-          <li><span class="t">上午</span><div>逛 <a href="#warorot-market">瓦洛洛市場 Warorot（Kad Luang）</a>買零食和伴手禮。可順逛河對岸的 <a href="#elephant-parade">Elephant Parade House 彩繪象店</a>、喝 <a href="#food-joost">Joost Smoothies</a> 水果冰沙，再往 <a href="#warorot-market">Mueang Mai 水果批發市場</a>買鮮果。</div></li>
-          <li><span class="t">約 11:45</span><div>午餐：<a href="#food-neng">Neng Roasted Pork</a>，吃甕烤脆皮豬五花。</div></li>
-          <li><span class="t">約 13:00</span><div><a href="https://www.jingjaicentralchiangmai.com/market">Jing Jai 週末市集</a>：逛農產、手作和小吃。週末攤位 06:30–15:00，午餐後直接過去。</div></li>
-          <li><span class="t">約 14:00</span><div class="car">出發去清邁夜間動物園，車程預留約 45–60 分鐘。</div></li>
-          <li><span class="t">下午</span><div>搭清邁夜間動物園的 <a href="https://chiangmainightsafari.com/th/ticket/day-safari/">Day Safari 遊園車</a>，參考 15:30 或 16:00 場，以當日班次為準。</div></li>
-          <li><span class="t">傍晚</span><div>回 Meliá 入住休息；晚餐可就近選 <a href="#food-chowchow">Chow Chow</a>、清邁夜市小吃或 <a href="#food-goodview">The Good View</a>。</div></li>
+          <li><span class="t">上午</span><div>瓦洛洛市集</div></li>
+          <li><span class="t">午餐</span><div>Neng Roasted Pork 炸豬五花肉</div></li>
+          <li><span class="t">下午</span><div>真心市集（Jing Jai）／飯店休息</div></li>
+          <li><span class="t">晚上</span><div>夜間動物園</div></li>
+          <li><span class="t">晚餐</span><div>黑森林餐廳／PANYO Modern Thai Cuisine</div></li>
         </ul>
       </article>
 
       <article class="card day" id="day-4">
-        <div class="day-head"><span class="day-date">12/20（日）· D4</span><h3>泰服拍照、飯店休息</h3><span class="badge">泰服拍照已預約</span></div>
+        <div class="day-head"><span class="day-date">12/20（日）· D4</span><h3>泰服拍照、市集</h3></div>
         <div class="links day-links"><a href="?day=4#map-section">地圖看 D4 地點</a></div>
         <ul class="timeline">
-          <li><span class="t">上午</span><div>飯店早餐後，去租泰服。</div></li>
-          <li><span class="t">10:00–14:00</span><div>穿泰服到 Coconut Market 椰林市集拍照；集合、還衣依預約。</div></li>
-          <li><span class="t">約 14:00</span><div>市集或飯店附近午餐，回 Meliá 休息、用飯店設施。有體力可逛 <a href="https://www.jingjaicentralchiangmai.com/market">Jing Jai</a>（週末攤位 15:00 收，晚到可逛常設店）。</div></li>
-          <li><span class="t">下午</span><div>大人可輪流按摩（飯店 <a href="https://www.melia.com/en/blog/travel/chiang-mai-spas">YHI Spa</a> 約 10:00–22:00），洗頭 Spa 另約。</div></li>
-          <li><span class="t">18:30</span><div>晚餐：<a href="#food-muan">Huen Muan Jai</a> 北泰料理，建議訂位。</div></li>
+          <li><span class="t">上午</span><div>泰服拍照：塔佩門、椰林市集</div></li>
+          <li><span class="t">午餐</span><div>Blue Noodle</div></li>
+          <li><span class="t">下午</span><div>Cheeva Spa 按摩／飯店休息</div></li>
+          <li><span class="t">下午</span><div>飯店兒童遊戲室</div></li>
+          <li><span class="t">傍晚</span><div>假日市集</div></li>
+          <li><span class="t">晚餐</span><div>Travel Cafe（塔佩門附近泰式料理）</div></li>
         </ul>
       </article>
 
       <article class="card day" id="day-5">
-        <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>四人回台；爸媽＋姊姊逛尼曼</h3><span class="badge">四人搭 CI852</span></div>
+        <div class="day-head"><span class="day-date">12/21（一）· D5</span><h3>一家四口去機場；三人去尼曼區</h3></div>
         <div class="links day-links"><a href="?day=5#map-section">地圖看 D5 地點</a></div>
-        <p class="area">MAYA → 尼曼午餐、咖啡、逛街與按摩｜爸媽＋姊姊改住 Maladee Rendezvous</p>
         <ul class="timeline">
-          <li><span class="t">07:30</span><div>飯店早餐；四人 08:45 退房出發去機場，搭 <strong>11:25 華航 CI852</strong>，15:50 抵達桃園 T1。</div></li>
-          <li><span class="t">上午</span><div><strong>爸媽＋姊姊：</strong>先退房、寄放行李，再逛 <a href="https://mayashoppingcenter.com/en/">MAYA 百貨</a>（10:00–22:00）。</div></li>
-          <li><span class="t">午餐</span><div><a href="#food-kaosoy">烤山尼曼 Kao Soy Nimman</a>，吃泰北咖哩雞腿麵。</div></li>
-          <li><span class="t">下午</span><div>到 <a href="#food-fimue">Fimue Coffee &amp; Music Social Club</a> 喝咖啡、吃甜點。</div></li>
-          <li><span class="t">備選</span><div><a href="#baan-kang-wat">Baan Kang Wat 藝術村</a>通常週一公休。想吃側入口附近的<a href="https://www.google.com/maps/search/?api=1&amp;query=QWGX%2BFM6+Suthep+Chiang+Mai">牛肉湯</a>，可先確認外面這間店當天有沒有開，再決定要不要繞過去。</div></li>
-          <li><span class="t">下午</span><div>逛尼曼路一巷的 One Nimman、吃 <a href="#food-volcano">The Volcano 起司吐司</a>。<p class="meta"><a href="https://www.onenimman.com/en/event/">官方活動月曆</a>沒有排 12/21 白色市集（White Market），改逛園區常設店家。</p></div></li>
-          <li><span class="t">傍晚</span><div><a href="#spa-fah-nimman">Fah Lanna Spa 尼曼店</a>按摩，再取行李、入住 Maladee Rendezvous。</div></li>
-        </ul>
-      </article>
-
-      <article class="card day" id="day-6">
-        <div class="day-head"><span class="day-date">12/22（二）· D6</span><h3>飯店早餐、古城散步、泰拳課、回台</h3><span class="badge">爸媽＋姊姊</span></div>
-        <div class="links day-links"><a href="?day=6#map-section">地圖看 D6 地點</a></div>
-        <p class="area">古城 → 機場</p>
-        <ul class="timeline">
-          <li><span class="t">07:00–11:00</span><div><a href="https://maladeehotel.com/rosemary-app/">Maladee 的 Rosemary Brasserie</a> 早餐供應到 11:00；吃完先退房寄放行李。</div></li>
-          <li><span class="t">早餐後</span><div>古城 City Walk：走訪 <a href="https://www.tourismthailand.org/Attraction/wat-phra-sing">帕辛寺 Wat Phra Singh</a>，或沿拉差丹能路逛街；散步時間依泰拳課調整。</div></li>
-          <li><span class="t">11:00（建議）</span><div><a href="https://www.dangmuaythai.com/schedule/">Dang Muay Thai Gym 入門泰拳私人課</a>（60 分鐘，待預約）。想上這堂課就提早吃早餐，課後留時間回飯店取行李。</div></li>
-          <li><span class="t">13:30</span><div class="car">🚐 取行李去機場（約 15 分鐘）</div></li>
-          <li><span class="t">17:00</span><div>JX752 清邁起飛 → 21:30 抵達桃園 T2</div></li>
+          <li><span class="t">09:00</span><div>一家四口離開飯店前往機場。</div></li>
+          <li><span class="t">上午</span><div>另外三人前往尼曼區。</div></li>
         </ul>
       </article>
     </section>
@@ -715,7 +671,7 @@
 
   <footer>
     <div class="wrap">
-      <p>更新：2026/12/13。營業時間、票價以店家或園區當天公告為準。</p>
+      <p>更新：2026/12/21。營業時間、票價以店家或園區當天公告為準。</p>
       <p>照片：飯店圖片取自家人整理的住宿資料；帕辛寺、Chang Moi Kao 路 Stefan Fussan（CC BY-SA 3.0）、塔佩門 Chainwit.（CC BY 4.0）、瓦洛洛市場 Department of Tourism Thailand: LannaPhoto（CC BY-SA 3.0）、夜間動物園 KungDekZa（CC BY-SA 3.0）、烏萊夜市 chootrong（CC BY 3.0）、Elephant Parade 彩繪象 eric molina（CC BY 2.0），來自 Wikimedia Commons；Happy Elephant Home THEfunkyman（CC BY-NC-ND 2.0）、Jing Jai bwaters23（CC BY-NC-SA 2.0）、椰子攤 bwaters23（CC BY-NC-SA 2.0）、Baan Kang Wat Aleah Phils（CC BY-NC 2.0），來自 Flickr。地圖 © Esri、OpenStreetMap contributors。</p>
       <p>新增照片（已縮圖）：<a href="https://commons.wikimedia.org/wiki/File:Mae_Ngat_Somboon_Chon.jpg">Mae Ngat 水庫</a>，Nejumy；<a href="https://commons.wikimedia.org/wiki/File:น้ำตกหนึ่งเหนียว_๑_-_One_sticky_waterfall_1.jpg">黏黏瀑布</a>，Random username 083794703875938。皆為 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</p>
     </div>
@@ -733,6 +689,11 @@
       thaphae:{ n:'塔佩門', t:'sight', p:[18.7877413,98.993369], u:'https://maps.app.goo.gl/RCLs7YPWdKKWeqzZ7' },
       heh:{ n:'Happy Elephant Home', t:'sight', p:[19.2073586,98.855937], u:'https://maps.app.goo.gl/5X5omRkeUWQ8w9ua7' },
       cheeva:{ n:'Cheeva Spa 水療中心', t:'massage', p:[18.7976380,98.9792170], u:'https://www.google.com/maps/search/?api=1&query=Cheeva+Spa+Chiang+Mai' },
+      ruyi:{ n:'Ruyi Cafe', t:'food', p:[18.7894,98.9895], u:'https://www.google.com/maps/search/?api=1&query=Ruyi+Cafe+Bistro+Chiang+Mai' },
+      blueNoodle:{ n:'Blue Noodle', t:'food', p:[18.7875,98.9902], u:'https://www.google.com/maps/search/?api=1&query=Blue+Noodle+Chiang+Mai' },
+      blackForest:{ n:'黑森林餐廳 Khaomao-Khaofang', t:'food', p:[18.73018,98.94369], u:'https://www.google.com/maps/search/?api=1&query=Khaomao+Khaofang+Chiang+Mai' },
+      travelCafe:{ n:'Travel Cafe', t:'food', p:[18.7871046,98.9935468], u:'https://www.google.com/maps/search/?api=1&query=Travel+Cafe+8+Kotchasarn+Chiang+Mai' },
+      sundayMarket:{ n:'清邁週日市集', t:'market', p:[18.7889,98.9936], u:'https://www.google.com/maps/search/?api=1&query=Chiang+Mai+Sunday+Walking+Street' },
       wicker:{ n:'Chang Moi 草編街', t:'shop', p:[18.7903739,98.9946632] },
       graph:{ n:'GRAPH X', t:'cafe', p:[18.7903834,98.9957425], u:'https://www.google.com/maps/search/?api=1&query=GRAPH+X+194+Chang+Moi+Chiang+Mai' },
       maepen:{ n:'Maepen Seafood', t:'food', p:[18.8025735,99.0031116], u:'https://www.google.com/maps/search/?api=1&query=Maepen+Seafood+Pa+Tan+Chiang+Mai' },
@@ -745,7 +706,7 @@
       kaosoy:{ n:'烤山尼曼 Kao Soy Nimman', t:'food', p:[18.7979705,98.9692785], u:'https://www.google.com/maps/search/?api=1&query=Kao+Soy+Nimman+Chiang+Mai' },
       fimue:{ n:'Fimue Coffee & Music Social Club', t:'cafe', p:[18.7969678,98.9707519], u:'https://www.google.com/maps/search/?api=1&query=Fimue+Coffee+Music+Social+Club+Chiang+Mai' },
       beefSoup:{ n:'藝術村側入口附近的牛肉湯', t:'food', p:[18.7761625,98.9491406], u:'https://www.google.com/maps/search/?api=1&query=QWGX%2BFM6+Suthep+Chiang+Mai' },
-      nimman:{ n:'One Nimman／The Volcano 吐司', t:'cafe', p:[18.8001975,98.9682671], u:'https://www.google.com/maps/search/?api=1&query=The+Volcano+One+Nimman+Chiang+Mai' },
+      nimman:{ n:'尼曼區', t:'sight', p:[18.8002,98.9683], u:'https://www.google.com/maps/search/?api=1&query=Nimman+Chiang+Mai' },
       fah:{ n:'Fah Lanna Spa 尼曼店', t:'massage', p:[18.7957892,98.9669377], u:'https://www.google.com/maps/search/?api=1&query=Fah+Lanna+Spa+Exclusive+Nimman+Chiang+Mai' },
       chawee:{ n:'CHAWEE', t:'food', p:[18.8258178,98.9794657], u:'https://www.google.com/maps/search/?api=1&query=CHAWEE+84%2F20+Chotana+Chiang+Mai' },
       phen:{ n:'Huen Phen', t:'food', p:[18.7858,98.9852], u:'https://www.google.com/maps/search/?api=1&query=Huen+Phen+Chiang+Mai' },
@@ -770,39 +731,13 @@
       singh:{ n:'帕辛寺', t:'sight', p:[18.7885,98.9822] }
     };
     const ROUTE = [
-      ['12/17（四）', ['cnx','narinthra','thaphae','house','lila']],
-      ['12/18（五）', ['heh','maeNgat','sticky','narinthra','cheeva','wicker','graph','maepen']],
-      ['12/19（六）', ['melia','warorot','parade','joost','fruit','neng','jingjai','safari','chow','bazaar','goodview']],
-      ['12/20（日）', ['melia','orjao','coconut','lamduan','samsen','jingjai','huen']],
-      ['12/21（一）', ['melia','cnx','maya','kaosoy','fimue','beefSoup','nimman','fah','maladee']],
-      ['12/22（二）', ['maladee','singh','dang','cnx']]
+      ['12/17（四）', ['house']],
+      ['12/18（五）', ['heh','maeNgat','ruyi','cheeva','maepen']],
+      ['12/19（六）', ['warorot','neng','jingjai','safari','blackForest','panyo']],
+      ['12/20（日）', ['thaphae','coconut','blueNoodle','cheeva','sundayMarket','travelCafe']],
+      ['12/21（一）', ['cnx','nimman']]
     ];
-    const EXTRA = [
-      { key:'other', title:'其他景點', pre:'景', items:[
-        PL.baan,
-        { n:'烏萊週六夜市', t:'idea', p:[18.7809054,98.9878863], u:'https://www.google.com/maps/search/?api=1&query=Wualai+Walking+Street' }
-      ]},
-      { key:'eat', title:'餐廳・咖啡・甜點', pre:'食', items:[
-        PL.house,
-        { n:'ThaPae Grill', t:'food', p:[18.7878,98.9929] },
-        { n:'Kiat O Cha', t:'food', p:[18.7869,98.9855] },
-        PL.panyo, PL.phen,
-        { n:'Fern Forest Cafe', t:'cafe', p:[18.7934,98.9820] },
-        PL.graph, PL.maepen, PL.joost, PL.neng, PL.kaosoy, PL.fimue, PL.nimman, PL.chawee,
-        { n:'GINGER FARM kitchen', t:'food', p:[18.8001262,98.9680725] },
-        PL.chow, PL.goodview, PL.lamduan, PL.samsen, PL.huen,
-        { n:'Forest Bake', t:'cafe', p:[18.7924,99.0051] },
-        { n:'Kiti Panit', t:'food', p:[18.7879728,99.0005014] },
-        { n:'Ekachan', t:'food', p:[18.7808,99.0001] },
-        { n:'Lemongrass Thai Cuisine', t:'food', p:[18.7822,98.9978] }
-      ]},
-      { key:'eat', title:'按摩', pre:'按', items:[
-        PL.lila,
-        PL.cheeva, PL.fah,
-        PL.pavilion,
-        { n:'Oasis Spa Lanna', t:'massage', p:[18.7874,98.9820] }
-      ]}
-    ];
+    const EXTRA = [];
 
     const places = [], rows = [];
     const add = (x, key, lb) => {
@@ -875,7 +810,7 @@
       };
       document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => show(b.dataset.day)));
       const requestedDay = new URLSearchParams(window.location.search).get('day');
-      show(/^[1-6]$/.test(requestedDay || '') ? requestedDay : 'all');
+      show(/^[1-5]$/.test(requestedDay || '') ? requestedDay : 'all');
     } else {
       document.getElementById('map').innerHTML = '<p style="padding:1rem">地圖需要網路才能顯示，可以先點下面的地點清單開 Google 地圖。</p>';
       document.querySelector('.filters').hidden = true;
